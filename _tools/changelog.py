@@ -7,6 +7,17 @@ Each item is (title, text); keep the text to one or two sentences.
 """
 
 RELEASES = [
+    dict(version="2.3.0", date_en="November 2026", date_nl="november 2026",
+         en=dict(title="Free tries every month", items=[
+             ("5 free tries a month", "Every PRO calculator now gives you 5 free tries, and they come back on the 1st of every month."),
+             ("Result while you type", "A bar at the bottom of each calculator shows the answer right away. Tap it for all the details."),
+             ("Fuller home screen", "Your recent calculators and the most used ones, together in one list."),
+         ]),
+         nl=dict(title="Elke maand gratis proberen", items=[
+             ("Elke maand 5 keer gratis", "Elke PRO-calculator gebruik je nu 5 keer gratis, en op de 1e van elke maand krijg je ze terug."),
+             ("Uitkomst terwijl je typt", "Een balk onderin elke calculator laat direct de uitkomst zien. Tik erop voor alle details."),
+             ("Voller startscherm", "Je laatst gebruikte en de meest gebruikte calculators samen in één lijst."),
+         ])),
     dict(version="2.2.9", date_en="November 2026", date_nl="november 2026",
          en=dict(title="See your fence, in feet too", items=[
              ("Fence drawing", "Under the fence result you now see every line to scale: posts, panels, the cut end panel and where the gate goes."),
