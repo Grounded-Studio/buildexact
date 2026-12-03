@@ -22,8 +22,8 @@
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/icons/icon-64.png">
 <link rel="apple-touch-icon" sizes="512x512" href="/assets/icons/icon-512.png">
 <meta name="theme-color" content="#2563EB">
-<link rel="stylesheet" href="/assets/css/style.css">
-<script src="/assets/js/lang.js"></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=20261203">
+<script src="/assets/js/lang.js?v=20261203"></script>
 <!-- xp-css:start --><style>.xp{padding:40px 20px;border-top:1px solid rgba(127,127,127,.2);color:inherit;font-family:inherit}
 .xp-in{max-width:1080px;margin:0 auto}
 .xp-h{margin:0 0 16px;text-align:center;font-size:1.05rem;font-weight:700;line-height:1.3}
@@ -54,7 +54,7 @@ html[lang^="nl"] .xp [data-xp-lang="nl"],html:not([lang^="nl"]) .xp [data-xp-lan
     <div class="calc-shell">
       <form class="calc-form" novalidate>
         <h3>Vorm van de tank</h3><div class="chips" id="shapeChips"><button type="button" class="chip active" data-value="upright">Rond, staand</button><button type="button" class="chip" data-value="lying">Rond, liggend</button><button type="button" class="chip" data-value="box">Rechthoekig</button></div><div id="roundFields"><div class="field-row"><div class="field"><label for="dia">Diameter (cm)</label><input type="number" id="dia" value="100" min="0" step="1"></div><div class="field"><label for="len">Hoogte of lengte (cm)</label><input type="number" id="len" value="120" min="0" step="1"></div></div></div><div id="boxFields" style="display:none"><div class="field-row"><div class="field"><label for="bl">Lengte (cm)</label><input type="number" id="bl" value="120" min="0" step="1"></div><div class="field"><label for="bw">Breedte (cm)</label><input type="number" id="bw" value="80" min="0" step="1"></div></div><div class="field"><label for="bh">Hoogte (cm)</label><input type="number" id="bh" value="100" min="0" step="1"></div></div><h3 style="margin-top:28px;">Inhoud</h3><div class="field"><label for="level">Vloeistofhoogte (cm vanaf bodem, 0 = vol)</label><input type="number" id="level" value="0" min="0" step="1"></div><p class="hint-line">Bij een liggende tank is de inhoud per cm niet gelijk; de calculator rekent met het exacte cirkelsegment.</p>
-        <button type="button" id="calcBtn" class="calc-btn" data-action="calc">Bereken (&minus;1 credit)</button>
+        <button type="button" id="calcBtn" class="calc-btn" data-action="calc">Bereken</button>
       </form>
       <aside class="calc-result">
         <h3>Resultaat</h3>
@@ -155,8 +155,8 @@ html[lang^="nl"] .xp [data-xp-lang="nl"],html:not([lang^="nl"]) .xp [data-xp-lan
 </div>
 <div class="footer-bottom"><span>&copy; 2026 Grounded Studio</span><span>Gemaakt in Nederland 🇳🇱</span></div>
 </div></footer>
-<script src="/assets/js/main.js"></script>
-<script src="/assets/js/calculators/_helpers.js?v=20261119"></script>
-<script src="/assets/js/calculators/tank.js?v=20261119"></script>
+<script src="/assets/js/main.js?v=20261203"></script>
+<script src="/assets/js/calculators/_helpers.js?v=20261203"></script>
+<script src="/assets/js/calculators/tank.js?v=20261203"></script>
 </body>
 </html>

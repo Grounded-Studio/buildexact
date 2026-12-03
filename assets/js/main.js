@@ -378,7 +378,10 @@
     }
   }
 
-  if (blocked || get(DONE)) return;
+  // Off since 2026-12-03: the calculators are free now, so a credits popup only
+  // gets in the way. A gift claim that is already pending (above) still completes.
+  const SHOW_POPUP = false;
+  if (!SHOW_POPUP || blocked || get(DONE)) return;
   const seen = get(SEEN);
   if (seen === undefined) return;                       // no storage: we can't remember a "no", so stay quiet
   if (Date.now() - Number(seen || 0) < REPEAT_MS) return;

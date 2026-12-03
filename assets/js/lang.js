@@ -5,6 +5,8 @@
 // browsers machine-translate the English page while the switch still says EN.
 // A click on the EN/NL switch is remembered, so a chosen language always wins.
 (function () {
+  // ?embed=1: page shown inside an iframe on another site (calculator only).
+  if (/[?&]embed=1(&|$)/.test(location.search)) document.documentElement.classList.add('embed');
   var KEY = 'be_lang';
   function get() { try { return localStorage.getItem(KEY); } catch (_) { return null; } }
   function set(v) { try { localStorage.setItem(KEY, v); } catch (_) {} }

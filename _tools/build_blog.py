@@ -140,8 +140,8 @@ def build_post(post, lang, header, footer):
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/icons/icon-64.png">
 <link rel="apple-touch-icon" sizes="512x512" href="/assets/icons/icon-512.png">
 <meta name="theme-color" content="#2563EB">
-<link rel="stylesheet" href="/assets/css/style.css">
-<script src="/assets/js/lang.js"></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=20261203">
+<script src="/assets/js/lang.js?v=20261203"></script>
 <script type="application/ld+json">{json.dumps(post_ld, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -173,7 +173,7 @@ def build_post(post, lang, header, footer):
 </article>
 
 {footer}
-<script src="/assets/js/main.js"></script>
+<script src="/assets/js/main.js?v=20261203"></script>
 </body>
 </html>
 """

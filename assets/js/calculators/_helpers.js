@@ -200,13 +200,11 @@ window.BE = {
 })();
 
 // =====================================================================
-// Credit system — saldo staat op de server, gekoppeld aan het account
-//   - Inloggen (e-mailcode) geeft eenmalig 5 gratis credits
-//   - Elke klik op "Bereken" bij een betaalde calc = −1 credit via /spend.php
-//   - Niet ingelogd: eerst ANON_FREE berekeningen per calculator gratis (per
-//     browser, localStorage); daarna wordt de knop "Log in — 5 gratis credits"
-//   - Op 0: de knop wordt "Koop 50 credits — €2,99"
-//   - Simpele calcs (data-no-lock) blijven gratis, zonder knop
+// Credits — saldo staat op de server, gekoppeld aan het account
+//   - Sinds 2026-12-03 zijn alle calculators op de site gratis en onbeperkt,
+//     zonder inloggen; het resultaat rekent live mee terwijl je typt.
+//   - Credits zijn er alleen nog voor extra's (AI-boodschappenlijst):
+//     inloggen (e-mailcode) geeft eenmalig 5 gratis credits, daarna 50 voor €2,99.
 //   Vereist window.BEAuth uit main.js (dat vóór dit bestand laadt).
 // =====================================================================
 (function () {
@@ -298,98 +296,13 @@ window.BE = {
   }
   const anonMode = () => !!(acct && !acct.loggedIn && anonLeft() > 0);
 
-  function makeChip() {
-    const chip = document.createElement(acct && !acct.loggedIn ? 'a' : 'div');
-    if (!acct) {
-      chip.className = 'credit-chip';
-      chip.textContent = '🪙 ' + STR.chipLoading;
-    } else if (anonMode()) {
-      chip.className = 'credit-chip';
-      chip.href = Auth.loginUrl();
-      chip.textContent = '🎁 ' + STR.chipAnon(anonLeft());
-    } else if (!acct.loggedIn) {
-      chip.className = 'credit-chip';
-      chip.href = Auth.loginUrl();
-      chip.textContent = '🔑 ' + STR.chipLogin;
-    } else if (acct.credits <= 0) {
-      chip.className = 'credit-chip exhausted';
-      chip.textContent = '🚫 ' + STR.chipZero;
-    } else {
-      chip.className = 'credit-chip';
-      chip.textContent = '🪙 ' + STR.chipBalance(acct.credits);
-    }
-    if (acct && acct.loggedIn) {
-      // Saldo-chip linkt naar de koop-pagina.
-      const a = document.createElement('a');
-      a.className = chip.className;
-      a.href = CREDITS_URL;
-      a.title = STR.lockBuy;
-      a.textContent = chip.textContent + ' · +';
-      return a;
-    }
-    return chip;
-  }
-
+  // Calculators on the website are free and unlimited (since 2026-12-03):
+  // the result updates while you type, a bar at the bottom of the screen
+  // shows it on a phone, and under the result a card points to the app.
+  // Credits are only used for extras such as the AI shopping list.
   function updateAllChips() {
-    document.querySelectorAll('.calc-result').forEach(result => {
-      if (result.dataset.noLock === 'true') return;
-      const existing = result.querySelector('.credit-chip');
-      const chip = makeChip();
-      if (existing) existing.replaceWith(chip); else {
-        const h3 = result.querySelector('h3');
-        if (h3) h3.insertAdjacentElement('afterend', chip); else result.prepend(chip);
-      }
-    });
     const btn = document.getElementById('calcBtn');
-    if (!btn || btn.disabled) return;
-    btn.classList.remove('calc-btn-buy');
-    if (anonMode()) {
-      btn.textContent = STR.calcBtnFree;
-      btn.dataset.action = 'free';
-    } else if (acct && !acct.loggedIn) {
-      btn.textContent = STR.calcBtnLogin;
-      btn.dataset.action = 'login';
-    } else if (acct && acct.credits <= 0) {
-      btn.textContent = STR.calcBtnBuy;
-      btn.classList.add('calc-btn-buy');
-      btn.dataset.action = 'buy';
-    } else {
-      btn.textContent = STR.calcBtn;
-      btn.dataset.action = 'calc';
-    }
-  }
-
-  function showLockOverlay() {
-    const result = document.querySelector('.calc-result:not([data-no-lock="true"])');
-    if (!result) return;
-    // Overlay the result card entirely
-    if (result.querySelector('.locked-overlay')) return;
-    const rows = result.querySelector('.result-rows');
-    if (rows && !rows.closest('.locked-section')) {
-      const wrapper = document.createElement('div');
-      wrapper.className = 'locked-section';
-      rows.parentNode.insertBefore(wrapper, rows);
-      wrapper.appendChild(rows);
-    }
-    const target = result.querySelector('.locked-section') || result;
-    const overlay = document.createElement('div');
-    overlay.className = 'locked-overlay';
-    overlay.innerHTML = `
-      <div class="lock-icon">🪙</div>
-      <h4>${STR.lockTitle}</h4>
-      <p>${STR.lockBody}</p>
-      <a href="${CREDITS_URL}" class="btn btn-primary btn-sm">${STR.lockBuy}</a>
-    `;
-    target.appendChild(overlay);
-  }
-
-  function removeLockOverlay() {
-    document.querySelectorAll('.locked-overlay').forEach(e => e.remove());
-    document.querySelectorAll('.locked-section').forEach(sec => {
-      const parent = sec.parentNode;
-      while (sec.firstChild) parent.insertBefore(sec.firstChild, sec);
-      sec.remove();
-    });
+    if (btn) btn.hidden = true;
   }
 
   function setHint(text, isError) {
@@ -410,102 +323,152 @@ window.BE = {
     }
   }
 
-  function setStale(stale) {
-    const result = document.querySelector('.calc-result:not([data-no-lock="true"])');
-    if (!result) return;
-    setHint(stale ? STR.stale : null);
-    result.classList.toggle('calc-stale', !!stale);
+  const PLAY = 'https://play.google.com/store/apps/details?id=com.metenweten.bouw';
+  const APP_STR = isNl ? {
+    title: 'Bewaar dit in een project en maak er een offerte van',
+    body: 'Met de gratis BuildExact-app: projecten, materiaallijst, offertes en facturen als PDF. Werkt offline.',
+    btn: 'Gratis app in de Play Store',
+    details: 'Details',
+    embedTitle: 'Zet deze calculator op je eigen website',
+    embedBody: 'Gratis voor je klanten of lezers. Kopieer de code en plak hem in je pagina:',
+    embedCopy: 'Kopieer code',
+    embedCopied: 'Gekopieerd',
+    by: 'door BuildExact',
+  } : {
+    title: 'Save this in a project and turn it into a quote',
+    body: 'With the free BuildExact app: projects, material lists, quotes and invoices as PDF. Works offline.',
+    btn: 'Get the free app on Google Play',
+    details: 'Details',
+    embedTitle: 'Put this calculator on your own website',
+    embedBody: 'Free for your customers or readers. Copy the code and paste it into your page:',
+    embedCopy: 'Copy code',
+    embedCopied: 'Copied',
+    by: 'by BuildExact',
+  };
+
+  function playLink(medium) {
+    const ref = 'utm_source=buildexact.app&utm_medium=' + medium + '&utm_campaign=' + (calcName() || 'calculators');
+    return PLAY + '&referrer=' + encodeURIComponent(ref);
   }
 
-  // Public helper: wire a Calculate button on a monetised calc.
-  //   recalcFn — the per-calc computation + render function
-  //   staleIds — input ids that mark result as stale when changed
-  //   Also wires chip clicks, toggles, add-list buttons to mark stale.
+  function addAppCard(resultCard) {
+    if (!resultCard || resultCard.querySelector('.calc-app-card')) return;
+    const card = document.createElement('div');
+    card.className = 'calc-app-card';
+    card.innerHTML =
+      `<p class="cac-title">${APP_STR.title}</p>` +
+      `<p class="cac-body">${APP_STR.body}</p>` +
+      `<a class="btn btn-primary btn-sm" href="${playLink(isEmbed() ? 'embed' : 'calc')}" target="_blank" rel="noopener">${APP_STR.btn}</a>`;
+    resultCard.appendChild(card);
+  }
+
+  function isEmbed() { return document.documentElement.classList.contains('embed'); }
+
+  // Bar at the bottom of a phone screen with the live result, as in the app.
+  function addResultBar(resultCard) {
+    if (!resultCard || document.querySelector('.calc-live-bar')) return null;
+    const bar = document.createElement('button');
+    bar.type = 'button';
+    bar.className = 'calc-live-bar';
+    bar.innerHTML = '<span class="lb-k"></span><span class="lb-v"></span><span class="lb-d">' + APP_STR.details + ' ▾</span>';
+    bar.addEventListener('click', () => resultCard.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    document.body.appendChild(bar);
+    const form = document.querySelector('form.calc-form');
+    function place() {
+      const r = resultCard.getBoundingClientRect();
+      const f = form ? form.getBoundingClientRect() : r;
+      const below = r.top > window.innerHeight - 40;        // result not on screen yet
+      const inForm = f.bottom > 0 && f.top < window.innerHeight;
+      bar.classList.toggle('on', below && inForm && window.innerWidth < 900);
+    }
+    window.addEventListener('scroll', place, { passive: true });
+    window.addEventListener('resize', place);
+    return { bar, place };
+  }
+
+  function fillBar(ui, resultCard) {
+    if (!ui) return;
+    const k = resultCard.querySelector('.result-hero .label');
+    const v = resultCard.querySelector('.result-hero .value') || resultCard.querySelector('.result-hero');
+    ui.bar.querySelector('.lb-k').textContent = k ? k.textContent.trim() : '';
+    ui.bar.querySelector('.lb-v').textContent = v ? v.textContent.trim() : '';
+    ui.place();
+  }
+
+  // "Embed this calculator": an iframe snippet that links back to this page.
+  function addEmbedBox() {
+    if (isEmbed() || document.querySelector('.calc-embed')) return;
+    const guide = document.querySelector('.calc-guide .calc-guide-inner') || document.querySelector('.calc-guide');
+    if (!guide) return;
+    const h1 = document.querySelector('h1');
+    const name = h1 ? h1.textContent.split(':')[0].trim() : 'Calculator';
+    const url = 'https://buildexact.app' + location.pathname;
+    const code = `<iframe src="${url}?embed=1" title="${name}" width="100%" height="980" style="border:0;max-width:760px" loading="lazy"></iframe>\n` +
+      `<p style="font-size:13px"><a href="${url}">${name}</a> ${APP_STR.by}</p>`;
+    const box = document.createElement('div');
+    box.className = 'calc-embed';
+    box.innerHTML = `<h2>${APP_STR.embedTitle}</h2><p>${APP_STR.embedBody}</p>` +
+      `<textarea readonly rows="4" spellcheck="false"></textarea>` +
+      `<button type="button" class="btn btn-ghost btn-sm">${APP_STR.embedCopy}</button>`;
+    box.querySelector('textarea').value = code;
+    const b = box.querySelector('button');
+    b.addEventListener('click', async () => {
+      const ta = box.querySelector('textarea');
+      try { await navigator.clipboard.writeText(ta.value); } catch (_) { ta.select(); try { document.execCommand('copy'); } catch (__) {} }
+      b.textContent = APP_STR.embedCopied;
+      setTimeout(() => { b.textContent = APP_STR.embedCopy; }, 2000);
+    });
+    guide.appendChild(box);
+  }
+
+  let liveRun = () => {};
+
+  // Public helper: wire a calculator. The result is computed right away and
+  // again on every change (typing, chips, toggles, added rows).
   window.BE.wireCalc = function wireCalc(recalcFn, staleIds) {
     const btn = document.getElementById('calcBtn');
-    if (!btn) return;
     const resultCard = document.querySelector('.calc-result:not([data-no-lock="true"])');
-    btn.addEventListener('click', async () => {
-      if (btn.disabled) return;
-      if (btn.dataset.action === 'buy') { location.href = CREDITS_URL; return; }
-      if (btn.dataset.action === 'login') { location.href = Auth.loginUrl(); return; }
-      if (btn.dataset.action === 'free' && anonMode()) {
-        useAnon();
-        recalcFn();
-        setStale(false);
-        if (resultCard) resultCard.setAttribute('data-ready', 'true');
-        updateAllChips();
-        showResult();
-        return;
-      }
-
-      btn.disabled = true;
-      btn.textContent = STR.calcBusy;
-      let r = null;
-      try { r = await Auth.spend(calcName()); } catch (_) {}
-      btn.disabled = false;
-
-      if (!r) {
-        updateAllChips();
-        setHint(STR.netError, true);
-        return;
-      }
-      if (r.status === 401) { setAcct(null); location.href = Auth.loginUrl(); return; }
-      if (r.status === 402) { setAcct({ loggedIn: true, credits: 0 }); showLockOverlay(); return; }
-      if (!r.ok) { updateAllChips(); setHint(STR.netError, true); return; }
-
-      updateAllChips();
-      removeLockOverlay();
-      recalcFn();
-      setStale(false);
+    const form = (btn && btn.closest('form')) || document.querySelector('form.calc-form');
+    const ui = addResultBar(resultCard);
+    let timer = null;
+    function run() {
+      try { recalcFn(); setHint(null); } catch (e) { console.error(e); }
       if (resultCard) resultCard.setAttribute('data-ready', 'true');
-      showResult();
-    });
-
-    // On a phone the result sits below the form: bring it into view.
-    function showResult() {
-      if (!resultCard) return;
-      const r = resultCard.getBoundingClientRect();
-      if (r.top > window.innerHeight * 0.6 || r.bottom < 0) {
-        resultCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+      fillBar(ui, resultCard);
     }
-    // Mark stale on any input change
+    function schedule() { clearTimeout(timer); timer = setTimeout(run, 80); }
+    liveRun = schedule;
+    if (btn) btn.hidden = true;
+    if (form) {
+      form.addEventListener('input', schedule);
+      form.addEventListener('change', schedule);
+      form.addEventListener('click', (e) => { if (e.target.closest('.chip, button, .toggle-row, label')) schedule(); });
+      form.addEventListener('submit', (e) => { e.preventDefault(); run(); });
+    }
     (staleIds || []).forEach(id => {
       const el = document.getElementById(id);
-      if (el) el.addEventListener('input', () => setStale(resultCard && resultCard.hasAttribute('data-ready')));
+      if (el) el.addEventListener('input', schedule);
     });
+    addAppCard(resultCard);
+    addEmbedBox();
+    setTimeout(run, 0);   // after the page set its (imperial) defaults
   };
 
-  // Mark stale on toggles & chip clicks (helper used by individual calcs)
+  // Older calcs call these after a change: now they simply recompute.
   window.BE.markStaleOn = function markStaleOn(selector) {
     document.querySelectorAll(selector).forEach(el => {
-      el.addEventListener('change', () => setStale(isReady()));
-      el.addEventListener('click', () => setStale(isReady()));
+      el.addEventListener('change', () => liveRun());
+      el.addEventListener('click', () => liveRun());
     });
   };
+  window.BE.markStale = function markStale() { liveRun(); };
 
-  // Voor calcs met dynamische velden (schutting): invoer gewijzigd → resultaat verouderd.
-  window.BE.markStale = function markStale() { setStale(isReady()); };
-
-  function isReady() {
-    const r = document.querySelector('.calc-result:not([data-no-lock="true"])');
-    return r && r.hasAttribute('data-ready');
-  }
-
-  // On page load for monetised calcs: insert placeholder, don't touch hero text
+  // Free calcs (data-no-lock) compute live by themselves: give them the app card
+  // and the embed box too.
   document.addEventListener('DOMContentLoaded', () => {
-    if (document.getElementById('calcBtn')) {
-      const result = document.querySelector('.calc-result:not([data-no-lock="true"])');
-      if (result && !result.querySelector('.calc-placeholder')) {
-        const placeholder = document.createElement('div');
-        placeholder.className = 'calc-placeholder';
-        placeholder.innerHTML = `<span class="pl-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="3"/><rect x="7.5" y="6" width="9" height="3.5" rx="1"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01"/><path d="M16 16v2"/></svg></span>${STR.placeholderMsg}`;
-        const hero = result.querySelector('.result-hero');
-        if (hero) hero.parentNode.insertBefore(placeholder, hero);
-      }
-    }
     updateAllChips();
+    const free = document.querySelector('.calc-result[data-no-lock="true"]');
+    if (free && !document.getElementById('calcBtn')) { addAppCard(free); addEmbedBox(); }
   });
 
   if (Auth) Auth.me().then(setAcct);
