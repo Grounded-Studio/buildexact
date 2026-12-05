@@ -7,6 +7,21 @@ Each item is (title, text); keep the text to one or two sentences.
 """
 
 RELEASES = [
+    dict(version="2.4.0", date_en="December 2026", date_nl="december 2026",
+         en=dict(title="Your currency, prices and signed quotes", items=[
+             ("Your own currency and VAT", "Dollar, pound, rupee, naira, rand, peso and more: set it in My business. New users get their country's VAT rate."),
+             ("What will it cost?", "Add a price per unit once and every calculator result shows the cost right away. The price also goes into your quote."),
+             ("Client signs the quote", "Let your client sign on your phone; the signature and date appear on the quote PDF."),
+             ("Home-screen widget", "Tiles, concrete and paint one tap away, plus your open invoices."),
+             ("My business and 3 clients free", "Add your logo and up to 3 clients without PRO. Your first quote PDF is free, also without business details."),
+         ]),
+         nl=dict(title="Prijs per klus en getekende offertes", items=[
+             ("Je eigen valuta en btw", "Euro, dollar, pond en meer: kies het in Mijn bedrijf. Handig voor klussen over de grens."),
+             ("Wat kost het?", "Vul één keer een prijs per eenheid in en elke uitkomst laat meteen de kosten zien. De prijs gaat ook mee naar je offerte."),
+             ("Klant tekent de offerte", "Laat je klant op je telefoon tekenen; handtekening en datum staan op de offerte-PDF."),
+             ("Widget op je beginscherm", "Tegels, beton en verf met één tik, plus je openstaande facturen."),
+             ("Mijn bedrijf en 3 klanten gratis", "Zet je logo en tot 3 klanten erin zonder PRO. Je eerste offerte-PDF is gratis, ook zonder bedrijfsgegevens."),
+         ])),
     dict(version="2.3.0", date_en="November 2026", date_nl="november 2026",
          en=dict(title="Free tries every month", items=[
              ("5 free tries a month", "Every PRO calculator now gives you 5 free tries, and they come back on the 1st of every month."),
