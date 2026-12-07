@@ -736,9 +736,11 @@ FAQ = {
                ("Hoeveel dakpannen gaan er in een m²?", "Dat hangt af van de pan: grote betonpannen zijn er zo'n 10 per m², kleinere pannen meer. De fabrikant geeft het aantal per latafstand.")],
     },
     "stairs": {
-        "en": [("How many steps for a floor height of 2.7 m?", "With a rise of about 18 cm: 270 ÷ 18 = 15 steps."),
+        "en": [("What is the ideal rise for a stair?", "About 17 to 18 cm for an indoor stair. The ratio with the going matters more: 2 × rise + going between 60 and 65 cm, so an 18 cm rise goes with a 24 to 29 cm going. Check the maximum rise in your local building code."),
+               ("How many steps for a floor height of 2.7 m?", "Measure from finished floor to finished floor. With a rise of about 18 cm: 270 ÷ 18 = 15 steps of exactly 18 cm. For 17 cm it becomes 16 steps of 16.9 cm (270 ÷ 16). With 15 steps and a 25 cm going the stair is about 15 × 25 = 375 cm long."),
                ("What is the 2 × rise + going rule?", "Twice the rise plus the going should be about 60 to 65 cm, the length of a normal step. 2 × 18 + 26 = 62 cm is comfortable.")],
-        "nl": [("Hoeveel treden bij een verdiepingshoogte van 2,7 m?", "Met een optrede van ongeveer 18 cm: 270 ÷ 18 = 15 treden."),
+        "nl": [("Wat is de ideale optrede van een trap?", "Voor een binnentrap 17 tot 18 cm. Belangrijker is de verhouding met de aantrede: 2 × optrede + aantrede tussen 60 en 65 cm, dus bij 18 cm optrede een aantrede van 24 tot 29 cm. In een Nederlandse nieuwbouwwoning mag de optrede maximaal 18,8 cm zijn."),
+               ("Hoeveel treden bij een verdiepingshoogte van 2,7 m?", "Meet van afgewerkte vloer tot afgewerkte vloer. Met een optrede van ongeveer 18 cm: 270 ÷ 18 = 15 treden van precies 18 cm. Wil je 17 cm, dan worden het 16 treden van 16,9 cm (270 ÷ 16). Met 15 treden en een aantrede van 25 cm is de trap ongeveer 15 × 25 = 375 cm lang."),
                ("Wat is de trapregel 2 × optrede + aantrede?", "Twee keer de optrede plus de aantrede is bij een prettige trap 60 tot 65 cm, de lengte van een gewone pas. 2 × 18 + 26 = 62 cm loopt prettig.")],
     },
     "wood": {
