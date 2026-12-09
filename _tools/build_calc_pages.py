@@ -27,7 +27,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://buildexact.app"
 PLAY = "https://play.google.com/store/apps/details?id=com.metenweten.bouw"
 LANGS = ("en", "nl")
-JS_VER = "20261203"  # bump when assets/js/calculators changes, so browsers fetch the new files
+JS_VER = "20261209"  # bump when assets/js/calculators changes, so browsers fetch the new files
 
 
 def esc(s):
@@ -101,7 +101,7 @@ def dyn(list_id, add_label, lang):
             f'<button type="button" class="btn btn-ghost btn-sm add-row" id="{list_id}Add">+ {L(add_label, lang)}</button>')
 
 
-CALC_BTN = ("Calculate", "Bereken")
+CALC_BTN = ("Calculate (1 credit)", "Bereken (1 credit)")
 RESULT = ("Result", "Resultaat")
 
 
@@ -621,7 +621,9 @@ APP_TOOLS = [
     ("level", ("Spirit level", "Waterpas"), ("Bubble and edge level with calibration.", "Bel- en randwaterpas met kalibratie.")),
     ("ruler", ("On-screen ruler", "Liniaal op je scherm"), ("cm or inch, calibrate with a bank card.", "cm of inch, kalibreren met een bankpas.")),
 ]
-TAG_TXT = {"free": ("Free", "Gratis"), "new": ("New", "Nieuw"), "credit": ("3× free", "3× gratis"), "app": ("In the app", "In de app")}
+TAG_TXT = {"free": ("Free", "Gratis"), "new": ("New", "Nieuw"), "credit": ("Credits", "Credits"), "app": ("In the app", "In de app")}
+# Simple tools that stay free on the website (data-no-lock); the rest costs 1 credit per visit (since 2026-12-09).
+FREE_SLUGS = {"area", "volume", "linear", "perimeter", "wall-area", "cost", "converter"}
 
 
 # ---------------------------------------------------------------- page chrome
@@ -773,8 +775,11 @@ def build_index():
                     title_s = L(title, lang)
                     desc_s = L(up_by_slug[slug]["card"], lang) if slug in up_by_slug else L(desc, lang)
                 tg = list(tags)
-                if "free" not in tg:
-                    tg.insert(0, "free")
+                if slug in FREE_SLUGS:
+                    if "free" not in tg:
+                        tg.insert(0, "free")
+                elif "credit" not in tg:
+                    tg.insert(0, "credit")
                 tiles.append(tile(lang, slug, slug, title_s, desc_s, tg, group=group))
             if gid == "tools":
                 for icon, title, desc in APP_TOOLS:
@@ -787,7 +792,7 @@ def build_index():
       <p class="lede">Browserversies van de BuildExact calculators, met dezelfde formules als de app. Plus gratis eenheden omrekenen. <a href="{PLAY}">Installeer de app</a> voor opslaan in projecten, PDF-offertes, de waterpas en de liniaal.</p>
     </div>
     <div class="calc-search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="calcSearch" placeholder="Zoek een calculator, bijv. beton, stuc, tank…" aria-label="Zoek een calculator"></div>'''
-            foot = f'<p class="calc-empty" id="calcEmpty">Geen calculator gevonden.</p>\n    <p class="muted" style="margin-top:20px;text-align:center;font-size:.88rem;">Alle calculators zijn gratis en onbeperkt te gebruiken, zonder inloggen. De uitkomst rekent live mee terwijl je typt. Wil je het bewaren in een project of er een offerte van maken? <a href="{PLAY}">Installeer de gratis app</a>.</p>'
+            foot = f'<p class="calc-empty" id="calcEmpty">Geen calculator gevonden.</p>\n    <p class="muted" style="margin-top:20px;text-align:center;font-size:.88rem;">De simpele rekenhulpen (met Gratis) zijn onbeperkt gratis. De andere calculators kosten 1 credit per bezoek: log in met je e-mail voor 5 gratis credits, daarna 50 credits voor € 2,99 (<a href="/nl/credits/">bekijk prijzen</a>). Of gebruik ze in de <a href="{PLAY}">gratis app</a>, waar je ze ook bewaart in een project en er een offerte van maakt.</p>'
         else:
             head = f'''<div class="section-head">
       <span class="eyebrow">Same engine as the app</span>
@@ -795,7 +800,7 @@ def build_index():
       <p class="lede">Browser versions of the BuildExact calculators, with the same formulas as the app. Plus a free unit converter. <a href="{PLAY}">Install the app</a> for saving to projects, PDF quotes, the spirit level and the ruler.</p>
     </div>
     <div class="calc-search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="calcSearch" placeholder="Search a calculator, e.g. concrete, plaster, tank…" aria-label="Search a calculator"></div>'''
-            foot = f'<p class="calc-empty" id="calcEmpty">No calculator found.</p>\n    <p class="muted" style="margin-top:20px;text-align:center;font-size:.88rem;">Every calculator is free to use without limit, no login needed. The result updates while you type. Want to save it in a project or turn it into a quote? <a href="{PLAY}">Install the free app</a>.</p>'
+            foot = f'<p class="calc-empty" id="calcEmpty">No calculator found.</p>\n    <p class="muted" style="margin-top:20px;text-align:center;font-size:.88rem;">The simple tools (marked Free) are free without limit. The other calculators cost 1 credit per visit: log in with your email for 5 free credits, then 50 credits for € 2.99 (<a href="/credits/">see pricing</a>). Or use them in the <a href="{PLAY}">free app</a>, where you can also save them in a project and turn them into a quote.</p>'
         search_js = '''<script>
 (function () {
   var input = document.getElementById('calcSearch');

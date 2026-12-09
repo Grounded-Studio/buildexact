@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Betonkolom berekenen: inhoud van een ronde kolom | BuildExact</title>
-<meta name="description" content="Bereken de inhoud van een ronde betonkolom of betonbuis in m³, het aantal zakken en de bekistingsbuis. Gratis proberen, geen login nodig.">
+<meta name="description" content="Bereken de inhoud van een ronde betonkolom of betonbuis in m³, het aantal zakken en de bekistingsbuis. Online of in de gratis BuildExact-app.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BuildExact">
 <meta property="og:url" content="https://buildexact.app/nl/calculators/round-column/">
 <meta property="og:title" content="Betonkolom berekenen: inhoud van een ronde kolom | BuildExact">
-<meta property="og:description" content="Bereken de inhoud van een ronde betonkolom of betonbuis in m³, het aantal zakken en de bekistingsbuis. Gratis proberen, geen login nodig.">
+<meta property="og:description" content="Bereken de inhoud van een ronde betonkolom of betonbuis in m³, het aantal zakken en de bekistingsbuis. Online of in de gratis BuildExact-app.">
 <meta property="og:image" content="https://buildexact.app/assets/og/og-nl.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -22,7 +22,7 @@
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/icons/icon-64.png">
 <link rel="apple-touch-icon" sizes="512x512" href="/assets/icons/icon-512.png">
 <meta name="theme-color" content="#2563EB">
-<link rel="stylesheet" href="/assets/css/style.css?v=20261203">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261209">
 <script src="/assets/js/lang.js?v=20261203"></script>
 <!-- xp-css:start --><style>.xp{padding:40px 20px;border-top:1px solid rgba(127,127,127,.2);color:inherit;font-family:inherit}
 .xp-in{max-width:1080px;margin:0 auto}
@@ -54,7 +54,7 @@ html[lang^="nl"] .xp [data-xp-lang="nl"],html:not([lang^="nl"]) .xp [data-xp-lan
     <div class="calc-shell">
       <form class="calc-form" novalidate>
         <h3>Kolom of buis</h3><div class="chips" id="diaChips"><button type="button" class="chip active" data-value="20">Ø 20 cm</button><button type="button" class="chip" data-value="25">Ø 25 cm</button><button type="button" class="chip" data-value="30">Ø 30 cm</button><button type="button" class="chip" data-value="40">Ø 40 cm</button><button type="button" class="chip" data-value="50">Ø 50 cm</button></div><div class="field-row"><div class="field"><label for="dia">Diameter (cm)</label><input type="number" id="dia" value="30" min="0" step="1"></div><div class="field"><label for="h">Hoogte (m)</label><input type="number" id="h" value="3" min="0" step="0.1"></div></div><div class="field-row"><div class="field"><label for="n">Aantal kolommen</label><input type="number" id="n" value="1" min="0" step="1"></div><div class="field"><label for="waste">Verlies (%)</label><input type="number" id="waste" value="5" min="0" step="1"></div></div><label class="toggle-row"><span>Betonbuis (hol)</span><input type="checkbox" id="hollow"></label><div id="wallField" style="display:none"><div class="field"><label for="wall">Wanddikte (cm)</label><input type="number" id="wall" value="5" min="0" step="0.5"></div></div><h3 style="margin-top:28px;">Beton</h3><div class="field-row"><div class="field"><label for="yield">Opbrengst per zak (L)</label><input type="number" id="yield" value="11.5" min="0" step="0.5"></div><div class="field"><label for="bagKg">Gewicht zak (kg)</label><input type="number" id="bagKg" value="25" min="0" step="1"></div></div><div class="field"><label for="price">Prijs betonmortel (€/m³, optioneel)</label><input type="number" id="price" value="0" min="0" step="5"></div>
-        <button type="button" id="calcBtn" class="calc-btn" data-action="calc">Bereken</button>
+        <button type="button" id="calcBtn" class="calc-btn" data-action="calc">Bereken (1 credit)</button>
       </form>
       <aside class="calc-result">
         <h3>Resultaat</h3>
@@ -156,7 +156,7 @@ html[lang^="nl"] .xp [data-xp-lang="nl"],html:not([lang^="nl"]) .xp [data-xp-lan
 <div class="footer-bottom"><span>&copy; 2026 Grounded Studio</span><span>Gemaakt in Nederland 🇳🇱</span></div>
 </div></footer>
 <script src="/assets/js/main.js?v=20261203"></script>
-<script src="/assets/js/calculators/_helpers.js?v=20261203"></script>
+<script src="/assets/js/calculators/_helpers.js?v=20261209"></script>
 <script src="/assets/js/calculators/round-column.js?v=20261203"></script>
 </body>
 </html>

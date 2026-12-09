@@ -107,7 +107,7 @@ POSTS = [
 <p>Put at least 60 cm of the post in the ground, and more in soft soil or in a spot that catches a lot of wind. For a 180 cm high fence that means posts of 240 to 270 cm. In concrete, dig a hole about 25 × 25 cm. Work out the volume of the hole, subtract the post, and check on the bag how many litres a bag of postmix or concrete makes.</p>
 
 <h2>Calculate it in seconds</h2>
-<p>The <a href="/calculators/fence/">fence calculator</a> does all of the above for you. Enter the length of each line, the number of corners and your gates, and you get the posts, panels and end panel width. You can try it free online, without logging in.</p>
+<p>The <a href="/calculators/fence/">fence calculator</a> does all of the above for you. Enter the length of each line, the number of corners and your gates, and you get the posts, panels and end panel width. Online it costs 1 credit (you get 5 free when you log in), or use it in the free app.</p>
 <p>In the BuildExact app you find it under <strong>Instant calculations</strong> &rarr; <strong>Fence</strong>. Share the result as a card via WhatsApp, or save it to a project and turn it into a quote.</p>
 
 <h2>Summary</h2>
@@ -162,7 +162,7 @@ POSTS = [
 <p>Zet minstens 60 cm van de paal in de grond, en meer in slappe grond of op een plek waar veel wind staat. Voor een schutting van 180 cm hoog kom je dan op palen van 240 tot 270 cm. Zet je ze in beton, graaf dan een gat van ongeveer 25 × 25 cm. Reken de inhoud van het gat uit, trek de paal eraf en kijk op de zak hoeveel liter een zak snelbeton of beton oplevert.</p>
 
 <h2>In een paar seconden uitgerekend</h2>
-<p>De <a href="/nl/calculators/fence/">schuttingcalculator</a> doet dit allemaal voor je. Vul de lengte van elke lijn in, het aantal hoeken en je poorten, en je krijgt de palen, schermen en de breedte van het pasvak. Je kunt hem gratis online proberen, zonder in te loggen.</p>
+<p>De <a href="/nl/calculators/fence/">schuttingcalculator</a> doet dit allemaal voor je. Vul de lengte van elke lijn in, het aantal hoeken en je poorten, en je krijgt de palen, schermen en de breedte van het pasvak. Online kost hij 1 credit (je krijgt er 5 gratis als je inlogt), of gebruik hem in de gratis app.</p>
 <p>In de BuildExact-app vind je hem onder <strong>Direct berekenen</strong> &rarr; <strong>Schutting</strong>. Deel de uitkomst als kaartje via WhatsApp, of bewaar hem in een project en maak er een offerte van.</p>
 
 <h2>Samenvatting</h2>
@@ -227,7 +227,7 @@ POSTS = [
 <div class="tip"><h3>💡 Order from one batch</h3><p>Bricks from different production runs can differ slightly in colour. Order everything in one go, including the waste, and mix bricks from several pallets as you lay them.</p></div>
 
 <h2>Calculate it in seconds</h2>
-<p>With the <a href="/calculators/bricks/">brick calculator</a> you enter the wall, the openings and the bricks per m², and you get the bricks, mortar bags, lintels and wall ties. You can try it free online, without logging in. In the BuildExact app you find it under <strong>Instant calculations</strong> &rarr; <strong>Brick calculator</strong>.</p>
+<p>With the <a href="/calculators/bricks/">brick calculator</a> you enter the wall, the openings and the bricks per m², and you get the bricks, mortar bags, lintels and wall ties. Online it costs 1 credit (you get 5 free when you log in), or use it in the free app. In the BuildExact app you find it under <strong>Instant calculations</strong> &rarr; <strong>Brick calculator</strong>.</p>
 
 <h2>Summary</h2>
 <p>Bricks per m² = 1 ÷ ((length + joint) × (height + joint)). For a 215 × 65 mm brick with 10 mm joints that is about 60 per m². Subtract openings, add 5 to 10% waste, count on about 35 kg of mortar per m² and give every opening a lintel that is 40 cm longer.</p>
@@ -287,7 +287,7 @@ POSTS = [
 <div class="tip"><h3>💡 Bestel uit één partij</h3><p>Stenen uit verschillende productieruns kunnen net iets van kleur verschillen. Bestel alles in één keer, inclusief het snijverlies, en meng tijdens het metselen stenen van meerdere pallets.</p></div>
 
 <h2>In een paar seconden uitgerekend</h2>
-<p>In de <a href="/nl/calculators/bricks/">stenencalculator</a> vul je de muur, de openingen en het aantal stenen per m² in, en je krijgt de stenen, mortelzakken, lateien en spouwankers. Je kunt hem gratis online proberen, zonder in te loggen. In de BuildExact-app vind je hem onder <strong>Direct berekenen</strong> &rarr; <strong>Bakstenen</strong>.</p>
+<p>In de <a href="/nl/calculators/bricks/">stenencalculator</a> vul je de muur, de openingen en het aantal stenen per m² in, en je krijgt de stenen, mortelzakken, lateien en spouwankers. Online kost hij 1 credit (je krijgt er 5 gratis als je inlogt), of gebruik hem in de gratis app. In de BuildExact-app vind je hem onder <strong>Direct berekenen</strong> &rarr; <strong>Bakstenen</strong>.</p>
 
 <h2>Samenvatting</h2>
 <p>Stenen per m² = 1 ÷ ((lengte + voeg) × (hoogte + voeg)). Voor waalformaat met een voeg van 12 mm is dat ongeveer 73 per m². Trek openingen af, tel 5 tot 10% snijverlies op, reken op ongeveer 35 kg mortel per m² en geef elke opening een latei die 40 cm langer is.</p>

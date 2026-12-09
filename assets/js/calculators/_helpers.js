@@ -201,59 +201,65 @@ window.BE = {
 
 // =====================================================================
 // Credits — saldo staat op de server, gekoppeld aan het account
-//   - Sinds 2026-12-03 zijn alle calculators op de site gratis en onbeperkt,
-//     zonder inloggen; het resultaat rekent live mee terwijl je typt.
-//   - Credits zijn er alleen nog voor extra's (AI-boodschappenlijst):
-//     inloggen (e-mailcode) geeft eenmalig 5 gratis credits, daarna 50 voor €2,99.
+//   - Sinds 2026-12-09 zitten de calculators op de site weer op slot
+//     (de kleine rekenhulpen met data-no-lock blijven gratis).
+//   - Een bezoeker kiest: inloggen (e-mailcode, eenmalig 5 gratis credits)
+//     of de gratis app. 1 credit opent een calculator voor dit bezoek
+//     (sessionStorage, per calculator); daarna rekent hij live mee.
+//   - Op 0: koop 50 credits voor €2,99 (bestaande /credits/-pagina).
+//   - Credits ook voor de AI-boodschappenlijst (3 credits).
 //   Vereist window.BEAuth uit main.js (dat vóór dit bestand laadt).
 // =====================================================================
 (function () {
-  const PACK = { size: 50, price: '€ 2,99', firstBonus: 10 };
+  const isNlPack = (document.documentElement.lang || '').toLowerCase().startsWith('nl');
+  const PACK = { size: 50, price: isNlPack ? '€ 2,99' : '€2.99', firstBonus: 10 };
   const FREE = 5;
-  const ANON_FREE = 3;
-  const ANON_KEY = 'be_anon_uses_v1';
+  const OPEN_KEY = 'be_calc_open_v1';
   const Auth = window.BEAuth;
 
   const isNl = (document.documentElement.lang || '').toLowerCase().startsWith('nl');
   const CREDITS_URL = isNl ? '/nl/credits/' : '/credits/';
+  const PLAY = 'https://play.google.com/store/apps/details?id=com.metenweten.bouw';
   const STR = isNl ? {
-    chipBalance: (n) => `${n} credit${n === 1 ? '' : 's'} over`,
-    chipZero:    'Geen credits meer — koop een pakket',
-    chipLogin:   `Log in voor ${FREE} gratis credits`,
-    chipAnon:    (n) => `Nog ${n} keer gratis, zonder inloggen`,
-    calcBtnFree: 'Bereken (gratis)',
-    chipLoading: 'Saldo ophalen…',
-    calcBtn:     'Bereken (−1 credit)',
+    gateTitle:   'Zie je uitkomst',
+    gateLoading: 'Even je saldo ophalen…',
+    gateAnon:    `Log in met je e-mailadres en krijg ${FREE} gratis credits. 1 credit opent deze calculator; daarna rekent hij live mee zolang je op deze pagina blijft.`,
+    gateCredits: (n) => `Je hebt ${n} credit${n === 1 ? '' : 's'}. 1 credit opent deze calculator; daarna rekent hij live mee zolang je op deze pagina blijft.`,
+    gateZero:    `Je credits zijn op. Koop ${PACK.size} credits voor ${PACK.price}, eenmalig en zonder abonnement. Bij je eerste aankoop krijg je er ${PACK.firstBonus} extra.`,
+    gateOr:      'of',
+    appBtn:      'Gebruik de gratis app',
+    appNote:     'In de app: elke calculator 5 keer per maand gratis, onbeperkt met PRO (€ 5,99 eenmalig). Met projecten, offertes en facturen.',
+    calcBtn:     'Bereken (1 credit)',
     calcBtnBuy:  `Koop ${PACK.size} credits — ${PACK.price}`,
     calcBtnLogin: `Log in — ${FREE} gratis credits`,
     calcBusy:    'Bezig…',
     netError:    'Geen verbinding met de server. Probeer het opnieuw.',
-    stale:       'Invoer gewijzigd — klik Bereken opnieuw',
-    heroPlaceholder: 'Klik Bereken',
-    placeholderMsg: 'Vul in en klik Bereken om je resultaat te zien',
-    lockTitle:   'Je credits zijn op',
-    lockBody:    `Koop een pakket van ${PACK.size} credits voor ${PACK.price} om door te rekenen op de website. Eenmalig, geen abonnement. Bij je eerste aankoop krijg je er ${PACK.firstBonus} extra.`,
     lockBuy:     `Koop ${PACK.size} credits — ${PACK.price}`,
     installFoot: 'Bewaar, combineer met de andere 24 calculators en maak er een offerte-PDF van in de app. PRO: €5,99 eenmalig, geen abonnement.',
+    title: 'Bewaar dit in een project en maak er een offerte van',
+    body: 'Met de gratis BuildExact-app: projecten, materiaallijst, offertes en facturen als PDF. Werkt offline.',
+    btn: 'Gratis app in de Play Store',
+    details: 'Details',
   } : {
-    chipBalance: (n) => `${n} credit${n === 1 ? '' : 's'} left`,
-    chipZero:    'Out of credits — buy a pack',
-    chipLogin:   `Log in for ${FREE} free credits`,
-    chipAnon:    (n) => `${n} free ${n === 1 ? 'try' : 'tries'} left, no login`,
-    calcBtnFree: 'Calculate (free)',
-    chipLoading: 'Loading balance…',
-    calcBtn:     'Calculate (−1 credit)',
+    gateTitle:   'See your result',
+    gateLoading: 'Fetching your balance…',
+    gateAnon:    `Log in with your email and get ${FREE} free credits. 1 credit opens this calculator; after that it updates live for as long as you stay on this page.`,
+    gateCredits: (n) => `You have ${n} credit${n === 1 ? '' : 's'}. 1 credit opens this calculator; after that it updates live for as long as you stay on this page.`,
+    gateZero:    `You're out of credits. Buy ${PACK.size} credits for ${PACK.price}, one-off, no subscription. Your first purchase comes with ${PACK.firstBonus} extra.`,
+    gateOr:      'or',
+    appBtn:      'Use the free app',
+    appNote:     'In the app: every calculator 5 times a month for free, unlimited with PRO (€5.99 one-time). With projects, quotes and invoices.',
+    calcBtn:     'Calculate (1 credit)',
     calcBtnBuy:  `Buy ${PACK.size} credits — ${PACK.price}`,
     calcBtnLogin: `Log in — ${FREE} free credits`,
     calcBusy:    'Working…',
     netError:    "Couldn't reach the server. Please try again.",
-    stale:       'Inputs changed — click Calculate again',
-    heroPlaceholder: 'Click Calculate',
-    placeholderMsg: 'Fill in and click Calculate to see your result',
-    lockTitle:   'Out of credits',
-    lockBody:    `Buy a pack of ${PACK.size} credits for ${PACK.price} to keep calculating on the website. One-off, no subscription. Your first purchase comes with ${PACK.firstBonus} extra.`,
     lockBuy:     `Buy ${PACK.size} credits — ${PACK.price}`,
     installFoot: 'Save it, combine it with the other 24 calculators and turn it into a quote PDF in the app. PRO: €5.99 one-time, no subscription.',
+    title: 'Save this in a project and turn it into a quote',
+    body: 'With the free BuildExact app: projects, material lists, quotes and invoices as PDF. Works offline.',
+    btn: 'Get the free app on Google Play',
+    details: 'Details',
   };
 
   // null = nog onbekend, anders { loggedIn, credits }
@@ -261,12 +267,12 @@ window.BE = {
 
   function setAcct(me) {
     acct = (me && me.loggedIn) ? { loggedIn: true, credits: me.credits | 0 } : { loggedIn: false, credits: 0 };
-    updateAllChips();
+    render();
   }
 
   document.addEventListener('be:credits', (e) => {
     acct = { loggedIn: true, credits: e.detail.credits | 0 };
-    updateAllChips();
+    render();
   });
 
   // Saldo voor pagina's buiten de calculators (credits-pagina's).
@@ -279,41 +285,36 @@ window.BE = {
     return location.pathname.split('/').filter(Boolean).pop() || '';
   }
 
-  // Free tries before login, counted per calculator in this browser. Without
-  // storage (private mode) a visitor simply keeps calculating for free.
-  function anonUses() {
-    try { return JSON.parse(localStorage.getItem(ANON_KEY) || '{}') || {}; } catch (_) { return null; }
+  // Opened calculators for this visit (this browser tab).
+  function opened() {
+    try { return JSON.parse(sessionStorage.getItem(OPEN_KEY) || '{}') || {}; } catch (_) { return {}; }
   }
-  function anonLeft() {
-    const u = anonUses();
-    return u ? Math.max(0, ANON_FREE - (u[calcName()] | 0)) : ANON_FREE;
+  function isOpen() { return !!opened()[calcName()]; }
+  function markOpen() {
+    const o = opened();
+    o[calcName()] = 1;
+    try { sessionStorage.setItem(OPEN_KEY, JSON.stringify(o)); } catch (_) {}
   }
-  function useAnon() {
-    const u = anonUses();
-    if (!u) return;
-    u[calcName()] = (u[calcName()] | 0) + 1;
-    try { localStorage.setItem(ANON_KEY, JSON.stringify(u)); } catch (_) {}
-  }
-  const anonMode = () => !!(acct && !acct.loggedIn && anonLeft() > 0);
 
-  // Calculators on the website are free and unlimited (since 2026-12-03):
-  // the result updates while you type, a bar at the bottom of the screen
-  // shows it on a phone, and under the result a card points to the app.
-  // Credits are only used for extras such as the AI shopping list.
-  function updateAllChips() {
-    const btn = document.getElementById('calcBtn');
-    if (btn) btn.hidden = true;
+  function isEmbed() { return document.documentElement.classList.contains('embed'); }
+
+  function playLink(medium) {
+    const ref = 'utm_source=buildexact.app&utm_medium=' + medium + '&utm_campaign=' + (calcName() || 'calculators');
+    return PLAY + '&referrer=' + encodeURIComponent(ref);
   }
+
+  function lockedCard() { return document.querySelector('.calc-result:not([data-no-lock="true"])'); }
 
   function setHint(text, isError) {
-    const result = document.querySelector('.calc-result:not([data-no-lock="true"])');
+    const result = lockedCard();
     if (!result) return;
     let hint = result.querySelector('.calc-stale-hint');
     if (text) {
       if (!hint) {
         hint = document.createElement('div');
         hint.className = 'calc-stale-hint';
-        const rows = result.querySelector('.result-rows') || result.querySelector('.result-hero');
+        const gate = result.querySelector('.calc-gate');
+        const rows = gate || result.querySelector('.result-rows') || result.querySelector('.result-hero');
         if (rows) rows.parentNode.insertBefore(hint, rows); else result.appendChild(hint);
       }
       hint.textContent = '⚠️ ' + text;
@@ -323,32 +324,66 @@ window.BE = {
     }
   }
 
-  const PLAY = 'https://play.google.com/store/apps/details?id=com.metenweten.bouw';
-  const APP_STR = isNl ? {
-    title: 'Bewaar dit in een project en maak er een offerte van',
-    body: 'Met de gratis BuildExact-app: projecten, materiaallijst, offertes en facturen als PDF. Werkt offline.',
-    btn: 'Gratis app in de Play Store',
-    details: 'Details',
-    embedTitle: 'Zet deze calculator op je eigen website',
-    embedBody: 'Gratis voor je klanten of lezers. Kopieer de code en plak hem in je pagina:',
-    embedCopy: 'Kopieer code',
-    embedCopied: 'Gekopieerd',
-    by: 'door BuildExact',
-  } : {
-    title: 'Save this in a project and turn it into a quote',
-    body: 'With the free BuildExact app: projects, material lists, quotes and invoices as PDF. Works offline.',
-    btn: 'Get the free app on Google Play',
-    details: 'Details',
-    embedTitle: 'Put this calculator on your own website',
-    embedBody: 'Free for your customers or readers. Copy the code and paste it into your page:',
-    embedCopy: 'Copy code',
-    embedCopied: 'Copied',
-    by: 'by BuildExact',
-  };
+  // ── The gate: shown in the result card until the calculator is opened ──
+  let unlockFn = null;   // set by wireCalc
 
-  function playLink(medium) {
-    const ref = 'utm_source=buildexact.app&utm_medium=' + medium + '&utm_campaign=' + (calcName() || 'calculators');
-    return PLAY + '&referrer=' + encodeURIComponent(ref);
+  function gateState() {
+    if (!acct) return 'loading';
+    if (!acct.loggedIn) return 'login';
+    return acct.credits > 0 ? 'calc' : 'buy';
+  }
+
+  function primaryAction(state) {
+    if (state === 'login') { location.href = Auth ? Auth.loginUrl() : (isNl ? '/nl/login/' : '/login/'); return; }
+    if (state === 'buy') { location.href = CREDITS_URL; return; }
+    if (state === 'calc' && unlockFn) unlockFn();
+  }
+
+  function primaryLabel(state) {
+    return state === 'login' ? STR.calcBtnLogin : state === 'buy' ? STR.calcBtnBuy : state === 'calc' ? STR.calcBtn : STR.calcBusy;
+  }
+
+  function render() {
+    const btn = document.getElementById('calcBtn');
+    const card = lockedCard();
+    if (!btn || !card) return;
+    if (isOpen() && card.hasAttribute('data-ready')) { btn.hidden = true; const g = card.querySelector('.calc-gate'); if (g) g.remove(); return; }
+    const state = gateState();
+    btn.hidden = false;
+    btn.disabled = state === 'loading';
+    btn.textContent = primaryLabel(state);
+    btn.classList.toggle('calc-btn-buy', state === 'buy');
+
+    let gate = card.querySelector('.calc-gate');
+    if (!gate) {
+      gate = document.createElement('div');
+      gate.className = 'calc-gate';
+      const hero = card.querySelector('.result-hero');
+      const h3 = card.querySelector('h3');
+      if (hero) hero.parentNode.insertBefore(gate, hero);
+      else if (h3) h3.insertAdjacentElement('afterend', gate);
+      else card.prepend(gate);
+    }
+    const body = state === 'loading' ? STR.gateLoading
+      : state === 'login' ? STR.gateAnon
+      : state === 'buy' ? STR.gateZero
+      : STR.gateCredits(acct.credits);
+    const target = isEmbed() ? ' target="_blank" rel="noopener"' : '';
+    // Login and buy are plain links (a new tab inside an embed); calculating is a button.
+    const href = state === 'login' ? (Auth ? Auth.loginUrl() : (isNl ? '/nl/login/' : '/login/')) : CREDITS_URL;
+    const mainHtml = (state === 'login' || state === 'buy')
+      ? `<a class="btn btn-primary btn-sm cg-main" href="${href}"${target}>${primaryLabel(state)}</a>`
+      : `<button type="button" class="btn btn-primary btn-sm cg-main"${state === 'loading' ? ' disabled' : ''}>${primaryLabel(state)}</button>`;
+    gate.innerHTML =
+      `<span class="pl-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="3"/><rect x="7.5" y="6" width="9" height="3.5" rx="1"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01"/><path d="M16 16v2"/></svg></span>` +
+      `<p class="cg-title">${STR.gateTitle}</p>` +
+      `<p class="cg-body">${body}</p>` +
+      `<div class="cg-btns">${mainHtml}` +
+      `<span class="cg-or">${STR.gateOr}</span>` +
+      `<a class="btn btn-ghost btn-sm" href="${playLink(isEmbed() ? 'embed-gate' : 'gate')}" target="_blank" rel="noopener">${STR.appBtn}</a></div>` +
+      `<p class="cg-note">${STR.appNote}</p>`;
+    const main = gate.querySelector('button.cg-main');
+    if (main) main.addEventListener('click', () => primaryAction(gateState()));
   }
 
   function addAppCard(resultCard) {
@@ -356,13 +391,11 @@ window.BE = {
     const card = document.createElement('div');
     card.className = 'calc-app-card';
     card.innerHTML =
-      `<p class="cac-title">${APP_STR.title}</p>` +
-      `<p class="cac-body">${APP_STR.body}</p>` +
-      `<a class="btn btn-primary btn-sm" href="${playLink(isEmbed() ? 'embed' : 'calc')}" target="_blank" rel="noopener">${APP_STR.btn}</a>`;
+      `<p class="cac-title">${STR.title}</p>` +
+      `<p class="cac-body">${STR.body}</p>` +
+      `<a class="btn btn-primary btn-sm" href="${playLink(isEmbed() ? 'embed' : 'calc')}" target="_blank" rel="noopener">${STR.btn}</a>`;
     resultCard.appendChild(card);
   }
-
-  function isEmbed() { return document.documentElement.classList.contains('embed'); }
 
   // Bar at the bottom of a phone screen with the live result, as in the app.
   function addResultBar(resultCard) {
@@ -370,7 +403,7 @@ window.BE = {
     const bar = document.createElement('button');
     bar.type = 'button';
     bar.className = 'calc-live-bar';
-    bar.innerHTML = '<span class="lb-k"></span><span class="lb-v"></span><span class="lb-d">' + APP_STR.details + ' ▾</span>';
+    bar.innerHTML = '<span class="lb-k"></span><span class="lb-v"></span><span class="lb-d">' + STR.details + ' ▾</span>';
     bar.addEventListener('click', () => resultCard.scrollIntoView({ behavior: 'smooth', block: 'start' }));
     document.body.appendChild(bar);
     const form = document.querySelector('form.calc-form');
@@ -395,66 +428,69 @@ window.BE = {
     ui.place();
   }
 
-  // "Embed this calculator": an iframe snippet that links back to this page.
-  function addEmbedBox() {
-    if (isEmbed() || document.querySelector('.calc-embed')) return;
-    const guide = document.querySelector('.calc-guide .calc-guide-inner') || document.querySelector('.calc-guide');
-    if (!guide) return;
-    const h1 = document.querySelector('h1');
-    const name = h1 ? h1.textContent.split(':')[0].trim() : 'Calculator';
-    const url = 'https://buildexact.app' + location.pathname;
-    const code = `<iframe src="${url}?embed=1" title="${name}" width="100%" height="980" style="border:0;max-width:760px" loading="lazy"></iframe>\n` +
-      `<p style="font-size:13px"><a href="${url}">${name}</a> ${APP_STR.by}</p>`;
-    const box = document.createElement('div');
-    box.className = 'calc-embed';
-    box.innerHTML = `<h2>${APP_STR.embedTitle}</h2><p>${APP_STR.embedBody}</p>` +
-      `<textarea readonly rows="4" spellcheck="false"></textarea>` +
-      `<button type="button" class="btn btn-ghost btn-sm">${APP_STR.embedCopy}</button>`;
-    box.querySelector('textarea').value = code;
-    const b = box.querySelector('button');
-    b.addEventListener('click', async () => {
-      const ta = box.querySelector('textarea');
-      try { await navigator.clipboard.writeText(ta.value); } catch (_) { ta.select(); try { document.execCommand('copy'); } catch (__) {} }
-      b.textContent = APP_STR.embedCopied;
-      setTimeout(() => { b.textContent = APP_STR.embedCopy; }, 2000);
-    });
-    guide.appendChild(box);
-  }
-
   let liveRun = () => {};
 
-  // Public helper: wire a calculator. The result is computed right away and
-  // again on every change (typing, chips, toggles, added rows).
+  // Public helper: wire a calculator. Until the visitor opens it (1 credit)
+  // the result stays hidden behind the gate; after that the result is
+  // computed right away and again on every change.
   window.BE.wireCalc = function wireCalc(recalcFn, staleIds) {
     const btn = document.getElementById('calcBtn');
-    const resultCard = document.querySelector('.calc-result:not([data-no-lock="true"])');
+    const resultCard = lockedCard();
     const form = (btn && btn.closest('form')) || document.querySelector('form.calc-form');
-    const ui = addResultBar(resultCard);
+    let ui = null;
+    let open = false;
     let timer = null;
     function run() {
+      if (!open) return;
       try { recalcFn(); setHint(null); } catch (e) { console.error(e); }
       if (resultCard) resultCard.setAttribute('data-ready', 'true');
       fillBar(ui, resultCard);
     }
-    function schedule() { clearTimeout(timer); timer = setTimeout(run, 80); }
+    function schedule() { if (!open) return; clearTimeout(timer); timer = setTimeout(run, 80); }
     liveRun = schedule;
-    if (btn) btn.hidden = true;
+
+    function openCalc() {
+      open = true;
+      markOpen();
+      ui = addResultBar(resultCard);
+      run();
+      render();
+      if (resultCard) {
+        const r = resultCard.getBoundingClientRect();
+        if (r.top > window.innerHeight * 0.6 || r.bottom < 0) resultCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    unlockFn = async function () {
+      const mains = [btn, ...document.querySelectorAll('.calc-gate .cg-main')].filter(Boolean);
+      mains.forEach(b => { b.disabled = true; b.textContent = STR.calcBusy; });
+      let r = null;
+      try { r = await Auth.spend(calcName()); } catch (_) {}
+      mains.forEach(b => { b.disabled = false; });
+      if (!r) { render(); setHint(STR.netError, true); return; }
+      if (r.status === 401) { setAcct(null); location.href = Auth.loginUrl(); return; }
+      if (r.status === 402) { setAcct({ loggedIn: true, credits: 0 }); return; }
+      if (!r.ok) { render(); setHint(STR.netError, true); return; }
+      openCalc();
+    };
+
+    if (btn) btn.addEventListener('click', () => { if (!btn.disabled) primaryAction(gateState()); });
     if (form) {
       form.addEventListener('input', schedule);
       form.addEventListener('change', schedule);
       form.addEventListener('click', (e) => { if (e.target.closest('.chip, button, .toggle-row, label')) schedule(); });
-      form.addEventListener('submit', (e) => { e.preventDefault(); run(); });
+      form.addEventListener('submit', (e) => { e.preventDefault(); if (open) run(); else primaryAction(gateState()); });
     }
     (staleIds || []).forEach(id => {
       const el = document.getElementById(id);
       if (el) el.addEventListener('input', schedule);
     });
     addAppCard(resultCard);
-    addEmbedBox();
-    setTimeout(run, 0);   // after the page set its (imperial) defaults
+    // Already opened earlier in this visit (e.g. after a reload): no new credit.
+    if (isOpen()) setTimeout(openCalc, 0); else render();
   };
 
-  // Older calcs call these after a change: now they simply recompute.
+  // Older calcs call these after a change: they simply recompute (once open).
   window.BE.markStaleOn = function markStaleOn(selector) {
     document.querySelectorAll(selector).forEach(el => {
       el.addEventListener('change', () => liveRun());
@@ -463,15 +499,14 @@ window.BE = {
   };
   window.BE.markStale = function markStale() { liveRun(); };
 
-  // Free calcs (data-no-lock) compute live by themselves: give them the app card
-  // and the embed box too.
+  // Free calcs (data-no-lock) compute live by themselves: give them the app card.
   document.addEventListener('DOMContentLoaded', () => {
-    updateAllChips();
+    render();
     const free = document.querySelector('.calc-result[data-no-lock="true"]');
-    if (free && !document.getElementById('calcBtn')) { addAppCard(free); addEmbedBox(); }
+    if (free && !document.getElementById('calcBtn')) addAppCard(free);
   });
 
-  if (Auth) Auth.me().then(setAcct);
+  if (Auth) Auth.me().then(setAcct); else setAcct(null);
 
   // Expose string table for calcs that need it (e.g. for a "no result yet" state)
   window.BE.STR = STR;

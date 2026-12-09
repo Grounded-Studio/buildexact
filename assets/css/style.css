@@ -1087,3 +1087,22 @@ html.embed main > .section:first-of-type, html.embed .section[style] { padding-t
 
 /* Fanned hero phones stick out a few px on narrow phones: no sideways scroll */
 body { overflow-x: clip; }
+
+/* Calculator gate (since 2026-12-09): log in with credits or use the app */
+.calc-gate {
+  padding: 26px 20px 22px; text-align: center;
+  background: var(--surface); border-radius: 12px;
+  border: 2px dashed var(--border); margin-bottom: 14px;
+}
+.calc-result[data-ready] .calc-gate { display: none; }
+.calc-gate .pl-icon {
+  display: flex; align-items: center; justify-content: center;
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--blue-50); color: var(--blue-600);
+  border: 1px solid var(--blue-100); margin: 0 auto 12px;
+}
+.calc-gate .cg-title { margin: 0 0 6px; font-size: 1.08rem; font-weight: 800; color: var(--ink); }
+.calc-gate .cg-body { margin: 0 auto 16px; max-width: 460px; font-size: .92rem; color: var(--ink-2); }
+.calc-gate .cg-btns { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; }
+.calc-gate .cg-or { font-size: .85rem; color: var(--muted); }
+.calc-gate .cg-note { margin: 14px auto 0; max-width: 460px; font-size: .8rem; color: var(--muted); }

@@ -17,9 +17,9 @@ TITLE_MAX_PX, DESC_MAX_PX = 580, 990
 # slug: (EN title, EN description, NL title, NL description)
 PAGES = {
     "": ("Construction Calculators: Tiles, Concrete, Paint",
-         "25 construction calculators in your browser: tiles, concrete, paint, plaster, bricks, fence, roof and more. Try every one free, no login needed.",
+         "25 construction calculators in your browser: tiles, concrete, paint, plaster, bricks, fence, roof and more. The simple tools free, the rest with credits or in the free app.",
          "Bouwcalculators: tegels, beton en verf berekenen",
-         "25 bouwcalculators in je browser: tegels, beton, verf, stucwerk, stenen, schutting, dak en meer berekenen. Elke calculator gratis te proberen."),
+         "25 bouwcalculators in je browser: tegels, beton, verf, stucwerk, stenen, schutting, dak en meer berekenen. Simpele rekenhulpen gratis, de rest met credits of in de gratis app."),
     "area": ("Area Calculator (m²): Square Metres of Any Room",
              "Work out square metres for rectangles, triangles, circles and L-shaped rooms, minus openings, plus waste. Free, straight in your browser.",
              "m² berekenen: oppervlakte van elke ruimte",
