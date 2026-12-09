@@ -180,6 +180,7 @@ p  { margin: 0 0 1em; color: var(--ink-2); }
 .hero-phones img {
   position: absolute;
   width: 48%;
+  height: auto;
   aspect-ratio: 540 / 1170;
   object-fit: cover;
   object-position: top;

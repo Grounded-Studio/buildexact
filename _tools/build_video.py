@@ -195,7 +195,7 @@ def build(lang):
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/icons/icon-64.png">
 <link rel="apple-touch-icon" sizes="512x512" href="/assets/icons/icon-512.png">
 <meta name="theme-color" content="#2563EB">
-<link rel="stylesheet" href="/assets/css/style.css?v=20261209">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261209b">
 <script src="/assets/js/lang.js?v=20261203"></script>
 <script type="application/ld+json">{json.dumps(video_ld, ensure_ascii=False)}</script>
 </head>
@@ -227,7 +227,7 @@ def build(lang):
     <div class="table-wrap"><table><tr><th>{t['time']}</th><th>{t['part']}</th><th>{t['seen']}</th></tr>{rows}
     </table></div>
     <h2>{t['about']}</h2>{about}
-    <p style="text-align:center;margin:28px 0;"><a href="{PLAY}" class="store-badge store-badge-img" target="_blank" rel="noopener" aria-label="{t['badge_alt']}"><img src="{t['badge_img']}" alt="{t['badge_alt']}"></a></p>
+    <p style="text-align:center;margin:28px 0;"><a href="{PLAY}" class="store-badge store-badge-img" target="_blank" rel="noopener" aria-label="{t['badge_alt']}"><img src="{t['badge_img']}" width="239" height="71" alt="{t['badge_alt']}"></a></p>
   </div>
 </section>
 

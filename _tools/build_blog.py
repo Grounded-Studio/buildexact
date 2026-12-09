@@ -117,7 +117,7 @@ def build_post(post, lang, header, footer):
                   f'<li aria-current="page">{esc(p["title"])}</li></ol></div></nav>')
 
     badge = (f'<p style="text-align:center;margin:28px 0;"><a href="{PLAY}" class="store-badge store-badge-img" target="_blank" '
-             f'rel="noopener" aria-label="{t["badge_alt"]}"><img src="{t["badge"]}" alt="{t["badge_alt"]}"></a></p>')
+             f'rel="noopener" aria-label="{t["badge_alt"]}"><img src="{t["badge"]}" width="239" height="71" alt="{t["badge_alt"]}"></a></p>')
     meta = f'{p["badge"]} &middot; 📅 {nice_date(post["date"], lang)} ⏱ {post["minutes"]} {t["min"]} ✍️ Grounded Studio'
 
     return f"""<!DOCTYPE html>
@@ -142,7 +142,7 @@ def build_post(post, lang, header, footer):
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/icons/icon-64.png">
 <link rel="apple-touch-icon" sizes="512x512" href="/assets/icons/icon-512.png">
 <meta name="theme-color" content="#2563EB">
-<link rel="stylesheet" href="/assets/css/style.css?v=20261209">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261209b">
 <script src="/assets/js/lang.js?v=20261203"></script>
 <script type="application/ld+json">{json.dumps(post_ld, ensure_ascii=False)}</script>
 </head>
