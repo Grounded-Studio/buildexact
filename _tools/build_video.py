@@ -50,7 +50,7 @@ T = {
         path="/video/", other="/nl/video/", base="/", locale="en_US", crumb="Breadcrumb",
         title="BuildExact Video: The App in Just Over a Minute",
         name="BuildExact: Construction Calculators, Quotes & Invoices in One Free App",
-        desc="Watch BuildExact in just over a minute: tiles and fence posts worked out, a quote on site, a payment reminder, your week on one screen and 25 building calculators, in the real app.",
+        desc="Watch BuildExact in just over a minute: tiles and fence posts worked out, a quote on site, a payment reminder and 25 building calculators in the real app.",
         h1="BuildExact in just over a minute",
         lede="Six things BuildExact does for you, in the real app: work out tiles and fence posts, write a quote on site, send a payment reminder, see your week and pick from 25 calculators.",
         play="Play video: BuildExact in just over a minute", badge="1:14 · Watch on YouTube",
@@ -65,7 +65,7 @@ T = {
         path="/nl/video/", other="/video/", base="/nl/", locale="nl_NL", crumb="Kruimelpad",
         title="BuildExact video: de app in ruim een minuut",
         name="BuildExact: bouwcalculators, offertes en facturen in één gratis app",
-        desc="Bekijk BuildExact in ruim een minuut: tegels en schuttingpalen berekenen, een offerte op de bouw, een betalingsherinnering, je week in één scherm en 25 bouwcalculators, in de echte app (Engelstalig).",
+        desc="Bekijk BuildExact in ruim een minuut: tegels en schuttingpalen berekenen, een offerte op de bouw, een betalingsherinnering en 25 bouwcalculators.",
         h1="BuildExact in ruim een minuut",
         lede="Zes dingen die BuildExact voor je doet, in de echte app: tegels en schuttingpalen berekenen, een offerte op de bouw, een betalingsherinnering, je week in één scherm en 25 calculators. De video is Engelstalig.",
         play="Video afspelen: BuildExact in ruim een minuut", badge="1:14 · Engelstalig · Bekijk op YouTube",
@@ -177,7 +177,7 @@ def build(lang):
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(t['title'])} | BuildExact</title>
+<title>{esc(t['title']) + (' | BuildExact' if len(t['title']) <= 47 else '')}</title>
 <meta name="description" content="{esc(t['desc'])}">
 <meta property="og:type" content="video.other">
 <meta property="og:site_name" content="BuildExact">

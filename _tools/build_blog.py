@@ -92,6 +92,8 @@ def build_post(post, lang, header, footer):
     url = f"{t['blog']}{p['slug']}/"
     full = SITE + url
     title = f"{p['title']} | BuildExact"
+    if len(title) > 60:
+        title = p['title']   # keep it short for search results
     other_url = f"{T[other]['blog']}{post[other]['slug']}/" if other in post else T[other]["blog"]
 
     # Language switch points to the translation (or the other blog overview).

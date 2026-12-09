@@ -17,9 +17,9 @@ TITLE_MAX_PX, DESC_MAX_PX = 580, 990
 # slug: (EN title, EN description, NL title, NL description)
 PAGES = {
     "": ("Construction Calculators: Tiles, Concrete, Paint",
-         "25 construction calculators in your browser: tiles, concrete, paint, plaster, bricks, fence, roof and more. The simple tools free, the rest with credits or in the free app.",
+         "25 construction calculators in your browser: tiles, concrete, paint, plaster, bricks, fence, roof and more. Simple tools free, the rest with credits.",
          "Bouwcalculators: tegels, beton en verf berekenen",
-         "25 bouwcalculators in je browser: tegels, beton, verf, stucwerk, stenen, schutting, dak en meer berekenen. Simpele rekenhulpen gratis, de rest met credits of in de gratis app."),
+         "25 bouwcalculators in je browser: tegels, beton, verf, stucwerk, stenen, schutting, dak en meer. Simpele rekenhulpen gratis, de rest met credits."),
     "area": ("Area Calculator (m²): Square Metres of Any Room",
              "Work out square metres for rectangles, triangles, circles and L-shaped rooms, minus openings, plus waste. Free, straight in your browser.",
              "m² berekenen: oppervlakte van elke ruimte",
@@ -57,9 +57,9 @@ PAGES = {
                    "Isolatie berekenen: pakken, platen en Rd-waarde",
                    "Bereken isolatiepakken of -platen voor muur, dak en vloer, met lagen, Rd-waarde en dampremmende folie. Gratis proberen, geen login nodig."),
     "tiles": ("Tile Calculator: Tiles, Grout & Adhesive per m²",
-              "How many tiles do you need? Calculate tiles and boxes per m² with cutting waste per pattern, plus grout, adhesive and trim. Try it free.",
+              "How many tiles do you need? Tiles and boxes per m² with cutting waste per pattern, plus grout, adhesive and trim. Online or in the free app.",
               "Tegels berekenen: aantal tegels, voegsel en lijm",
-              "Hoeveel tegels heb je nodig? Bereken tegels en dozen per m² met snijverlies per legpatroon, plus voegsel, tegellijm en profiel. Gratis."),
+              "Hoeveel tegels heb je nodig? Tegels en dozen per m² met snijverlies per legpatroon, plus voegsel, tegellijm en profiel. Online of in de gratis app."),
     "flooring": ("Flooring Calculator: Carpet, Vinyl & Lino Rolls",
                  "Calculate how many metres of carpet, vinyl or lino to buy from the roll, with seams, pattern repeat and waste. Try it free, no login.",
                  "Vloerbedekking berekenen: tapijt, vinyl en linoleum",
@@ -71,7 +71,7 @@ PAGES = {
     "concrete": ("Concrete Calculator: m³, Bags & Rebar",
                  "How much concrete do you need? Calculate m³ for a slab, footing or driveway, ready-mix or bags, plus rebar and formwork. Try it free.",
                  "Beton berekenen: m³, zakken en wapening",
-                 "Hoeveel beton heb je nodig? Bereken m³ voor een vloer, fundering of oprit, als betonmortel of in zakken, plus wapening en bekisting. Gratis."),
+                 "Hoeveel beton heb je nodig? Bereken m³ voor een vloer, fundering of oprit, als betonmortel of in zakken, plus wapening en bekisting. Online of in de app."),
     "round-column": ("Concrete Column Calculator: Round Pillar Volume",
                      "Calculate the concrete volume of a round column or concrete pipe in m³, the number of bags and the form tube. Try it free, no login.",
                      "Betonkolom berekenen: inhoud van een ronde kolom",
@@ -85,7 +85,7 @@ PAGES = {
               "Staalgewicht berekenen: wapening en plaat in kg",
               "Bereken het gewicht van betonstaal en staalplaat in kg per meter en totaal, met kosten. Gratis proberen in je browser, geen login nodig."),
     "drilling": ("Core Drilling Cost Calculator: Price per Hole",
-                 "Price core drilling and wall or floor sawing: per hole by diameter and depth or per metre, with reinforced concrete uplift. Try it free.",
+                 "Price core drilling and wall or floor sawing per hole or per metre, with an uplift for reinforced concrete. Online or in the free BuildExact app.",
                  "Kernboring prijs berekenen: kosten per gat",
                  "Bereken de prijs van kernboringen en wand- of vloerzagen: per gat op diameter en diepte of per meter, met toeslag voor gewapend beton."),
     "wood": ("Timber Calculator: Boards, Beams & m³",
@@ -141,9 +141,10 @@ def apply(path, title, desc):
     with open(full, encoding="utf-8-sig") as f:
         s = f.read()
     t, d = esc(title), esc(desc)
-    s = re.sub(r"<title>.*?</title>", lambda m: f"<title>{t} | BuildExact</title>", s, count=1, flags=re.S)
+    sfx = " | BuildExact" if len(title) <= 47 else ""   # avoid titles that get cut off
+    s = re.sub(r"<title>.*?</title>", lambda m: f"<title>{t}{sfx}</title>", s, count=1, flags=re.S)
     s = re.sub(r'(<meta (?:property|name)="(?:og|twitter):title" content=")[^"]*"',
-               lambda m: f'{m.group(1)}{t} | BuildExact"', s)
+               lambda m: f'{m.group(1)}{t}{sfx}"', s)
     s = re.sub(r'(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")[^"]*"',
                lambda m: f'{m.group(1)}{d}"', s)
     s = re.sub(r"(<h1[^>]*>).*?(</h1>)", lambda m: f"{m.group(1)}{t}{m.group(2)}", s, count=1, flags=re.S)
