@@ -7,6 +7,15 @@ Each item is (title, text); keep the text to one or two sentences.
 """
 
 RELEASES = [
+    dict(version="2.4.1", date_en="December 2026", date_nl="december 2026",
+         en=dict(title="Faster to your first result", items=[
+             ("Start with an example", "The first time you open a calculator it is already filled in with an example job, so you see the result straight away. Tap a field to enter your own sizes."),
+             ("Shorter update notes", "After an update you see only what's new in that version."),
+         ]),
+         nl=dict(title="Sneller naar je eerste uitkomst", items=[
+             ("Begin met een voorbeeld", "De eerste keer dat je een calculator opent, staat er al een voorbeeldklus in, zodat je meteen de uitkomst ziet. Tik op een veld om je eigen maten in te vullen."),
+             ("Kortere update-melding", "Na een update zie je alleen wat er in die versie nieuw is."),
+         ])),
     dict(version="2.4.0", date_en="December 2026", date_nl="december 2026",
          en=dict(title="Your currency, prices and signed quotes", items=[
              ("Your own currency and VAT", "Dollar, pound, rupee, naira, rand, peso and more: set it in My business. New users get their country's VAT rate."),
