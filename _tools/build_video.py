@@ -19,7 +19,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://buildexact.app"
 PLAY = "https://play.google.com/store/apps/details?id=com.metenweten.bouw"
 
-VIDEO = dict(id="OyRu-W6PEFg", upload="2026-11-23T15:19:04-08:00", seconds=74)
+VIDEO = dict(id="72JW2dRa7Bs", upload="2026-12-12T12:37:00+01:00", seconds=75)
 
 # start second, (title en, nl), (what you see en, nl)
 CHAPTERS = [
@@ -53,7 +53,7 @@ T = {
         desc="Watch BuildExact in just over a minute: tiles and fence posts worked out, a quote on site, a payment reminder and 25 building calculators in the real app.",
         h1="BuildExact in just over a minute",
         lede="Six things BuildExact does for you, in the real app: work out tiles and fence posts, write a quote on site, send a payment reminder, see your week and pick from 25 calculators.",
-        play="Play video: BuildExact in just over a minute", badge="1:14 · Watch on YouTube",
+        play="Play video: BuildExact in just over a minute", badge="1:15 · Watch on YouTube",
         note="The video loads from YouTube (privacy-enhanced mode) once you press play.",
         chapters="Chapters", time="Time", part="Part", seen="What you see",
         about="About BuildExact",
@@ -68,7 +68,7 @@ T = {
         desc="Bekijk BuildExact in ruim een minuut: tegels en schuttingpalen berekenen, een offerte op de bouw, een betalingsherinnering en 25 bouwcalculators.",
         h1="BuildExact in ruim een minuut",
         lede="Zes dingen die BuildExact voor je doet, in de echte app: tegels en schuttingpalen berekenen, een offerte op de bouw, een betalingsherinnering, je week in één scherm en 25 calculators. De video is Engelstalig.",
-        play="Video afspelen: BuildExact in ruim een minuut", badge="1:14 · Engelstalig · Bekijk op YouTube",
+        play="Video afspelen: BuildExact in ruim een minuut", badge="1:15 · Engelstalig · Bekijk op YouTube",
         note="De video laadt van YouTube (privacyvriendelijke modus) zodra je op afspelen drukt.",
         chapters="Hoofdstukken", time="Tijd", part="Onderdeel", seen="Wat je ziet",
         about="Over BuildExact",
