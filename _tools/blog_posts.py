@@ -57,6 +57,113 @@ POSTS = [
     #     },
     # },
     {
+        "date": "2026-12-14",
+        "minutes": 6,
+        "en": {
+            "slug": "year-end-checklist-for-contractors",
+            "title": "Year-End Checklist for Contractors",
+            "h1": "Year-End Checklist for Contractors: Close the Year Before 31 December",
+            "desc": "Send open invoices, chase late payments, total your hours and get your paperwork ready: a practical year-end checklist for contractors and tradespeople.",
+            "badge": "📋 Business",
+            "card_badge": "Business",
+            "card_text": "Open invoices, late payments, hours and paperwork: close the year in one afternoon.",
+            "intro": "December is busy on site and busy at home, and the paperwork is the first thing that slips. One afternoon before the end of the year saves you a lot of searching in January. Here is a checklist you can work through in order.",
+            "body": """
+<h2>1. Send every invoice for work you've finished</h2>
+<p>Go through your jobs and check that every finished job has been invoiced, including small extra work and call-outs. Work that's done but not invoiced is money you've already earned and are still waiting for. If you send it now, it lands in the right year and you start January with a clean slate.</p>
+<p>Use payment terms your clients can't miss, and put a <a href="/blog/payment-qr-code-on-invoices/">payment QR code</a> on the invoice so paying takes them ten seconds.</p>
+
+<h2>2. Chase late payments</h2>
+<ul>
+  <li>Make a list of every invoice past its due date.</li>
+  <li>Send a friendly reminder with the invoice attached. A short message by email or WhatsApp often works better than a formal letter.</li>
+  <li>Still nothing after the second reminder? Call. Most late payments are forgotten, not refused.</li>
+</ul>
+
+<h2>3. Total your hours per job</h2>
+<p>If you <a href="/blog/track-hours-per-job-and-invoice/">track hours per job</a>, now is the time to check them: were all hours invoiced, and which jobs took much longer than you quoted? That tells you exactly where to quote higher next year.</p>
+
+<h2>4. Look back at your quotes</h2>
+<ul>
+  <li>How many quotes did you send, and how many were accepted?</li>
+  <li>Are there quotes still open from the autumn? A short follow-up message often turns one into a January job.</li>
+  <li>Did material prices go up? Update the prices you use in your quotes before the first quote of the new year.</li>
+</ul>
+
+<h2>5. Get your paperwork ready for your tax return</h2>
+<ul>
+  <li>Collect all receipts for materials, tools, fuel and insurance in one place.</li>
+  <li>Check that every invoice you sent has a number and that there are no gaps in the numbering.</li>
+  <li>Make a backup of your invoices and quotes. Most countries require you to keep them for several years.</li>
+  <li>Check your local deadlines for the last VAT or sales tax return of the year.</li>
+</ul>
+
+<h2>6. Set up next year</h2>
+<ul>
+  <li>Do you have <a href="/blog/recurring-invoices-maintenance-contracts/">maintenance contracts</a>? Check that the recurring invoices for the new year are set.</li>
+  <li>Update your hourly rate and your standard prices.</li>
+  <li>Plan the first jobs of January and send your clients a short "happy holidays, see you in January" message.</li>
+</ul>
+
+<h2>How BuildExact helps</h2>
+<p>In BuildExact your quotes, invoices, clients and hours are in one app. You see at a glance which invoices are still open, you send a payment reminder in a few taps, and every invoice can be shared as a PDF, for example with your accountant.</p>
+<p><em>This article is general information, not tax advice. Check the rules in your country or ask your accountant.</em></p>
+""",
+        },
+        "nl": {
+            "slug": "jaarafsluiting-zzp-bouw-checklist",
+            "title": "Jaarafsluiting zzp in de bouw: checklist",
+            "h1": "Jaarafsluiting voor zzp’ers in de bouw: checklist voor 31 december",
+            "desc": "Open facturen versturen, achterstallige betalingen nabellen, uren optellen en je administratie klaarzetten: een praktische checklist voor de jaarafsluiting.",
+            "badge": "📋 Ondernemen",
+            "card_badge": "Ondernemen",
+            "card_text": "Open facturen, wanbetalers, uren en administratie: sluit het jaar af in één middag.",
+            "intro": "December is druk op de bouw en druk thuis, en de administratie schiet er als eerste bij in. Eén middag voor het einde van het jaar scheelt je in januari een hoop zoekwerk. Hier is een checklist die je op volgorde kunt afwerken.",
+            "body": """
+<h2>1. Factureer al het werk dat af is</h2>
+<p>Loop je klussen na en controleer of elke afgeronde klus is gefactureerd, ook klein meerwerk en losse storingen. Werk dat klaar is maar niet gefactureerd, is geld dat je al hebt verdiend en waar je nog op wacht. Voor zakelijke klanten moet de factuur er volgens de Belastingdienst uiterlijk op de 15e van de maand na de levering zijn.</p>
+<p>Zet een duidelijke betaaltermijn op de factuur en voeg een <a href="/nl/blog/betaal-qr-code-op-factuur/">betaal-QR-code</a> toe, dan is je klant in tien seconden klaar met betalen.</p>
+
+<h2>2. Bel achterstallige betalingen na</h2>
+<ul>
+  <li>Maak een lijstje van alle facturen waarvan de betaaltermijn voorbij is.</li>
+  <li>Stuur een vriendelijke herinnering met de factuur erbij. Een kort berichtje per mail of WhatsApp werkt vaak beter dan een formele brief.</li>
+  <li>Na de tweede herinnering nog niks? Bel even. De meeste betalingen zijn vergeten, niet geweigerd.</li>
+</ul>
+
+<h2>3. Tel je uren per klus op</h2>
+<p>Houd je je <a href="/nl/blog/urenregistratie-zzp-bouw-uren-factureren/">uren per klus</a> bij, dan is dit het moment om ze na te lopen: zijn alle uren gefactureerd, en welke klussen kostten veel meer tijd dan je had begroot? Dan weet je precies waar je volgend jaar hoger moet offreren.</p>
+<p>Voor de zelfstandigenaftrek moet je aan het urencriterium voldoen: minstens 1.225 uur per jaar aan je onderneming. Daar tellen ook uren voor offertes, administratie en inkoop bij mee, dus houd die ook bij.</p>
+
+<h2>4. Kijk terug op je offertes</h2>
+<ul>
+  <li>Hoeveel offertes heb je verstuurd, en hoeveel zijn er geaccepteerd?</li>
+  <li>Staan er nog offertes uit van dit najaar? Met een kort berichtje haal je er vaak nog een klus voor januari uit.</li>
+  <li>Zijn de <a href="/nl/blog/materialenprijzen-2026-bouwprijzen-per-m2/">materiaalprijzen</a> gestegen? Pas je prijzen aan voordat je de eerste offerte van het nieuwe jaar maakt.</li>
+</ul>
+
+<h2>5. Zet je administratie klaar voor de aangifte</h2>
+<ul>
+  <li>Verzamel alle bonnetjes van materiaal, gereedschap, brandstof en verzekeringen op één plek.</li>
+  <li>Controleer of al je facturen een nummer hebben en of de nummering doorloopt, zonder gaten.</li>
+  <li>Maak een back-up van je facturen en offertes. Je administratie moet je 7 jaar bewaren.</li>
+  <li>De btw-aangifte over het vierde kwartaal moet uiterlijk 31 januari binnen en betaald zijn.</li>
+</ul>
+
+<h2>6. Zet het nieuwe jaar klaar</h2>
+<ul>
+  <li>Heb je <a href="/nl/blog/onderhoudscontract-terugkerende-facturen-opzetten/">onderhoudscontracten</a>? Controleer of de terugkerende facturen voor het nieuwe jaar goed staan.</li>
+  <li>Pas je uurtarief en je vaste prijzen aan.</li>
+  <li>Plan de eerste klussen van januari en stuur je klanten een kort berichtje: fijne feestdagen en tot in januari.</li>
+</ul>
+
+<h2>Zo helpt BuildExact</h2>
+<p>In BuildExact staan je offertes, facturen, klanten en uren in één app. Je ziet in één oogopslag welke facturen nog openstaan, je stuurt in een paar tikken een betalingsherinnering, en elke factuur deel je als pdf, bijvoorbeeld met je boekhouder.</p>
+<p><em>Dit artikel is algemene informatie en geen belastingadvies. Twijfel je, vraag het dan aan je boekhouder of kijk op de site van de Belastingdienst.</em></p>
+""",
+        },
+    },
+    {
         "date": "2026-11-14",
         "minutes": 6,
         "en": {
