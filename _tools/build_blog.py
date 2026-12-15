@@ -70,7 +70,7 @@ def check_lengths(lang, p):
         ft, fd = ImageFont.truetype("arial.ttf", 20), ImageFont.truetype("arial.ttf", 14)
     except Exception:
         return
-    tp = ft.getlength(p["title"] + " | BuildExact")
+    tp = ft.getlength(p.get("seo_title", p["title"]) + " | BuildExact")
     dp = fd.getlength(p["desc"])
     if tp > TITLE_MAX_PX:
         print(f"  ! {lang}/{p['slug']}: title {tp:.0f}px > {TITLE_MAX_PX}px — shorten 'title'")
@@ -91,9 +91,11 @@ def build_post(post, lang, header, footer):
     other = "en" if lang == "nl" else "nl"
     url = f"{t['blog']}{p['slug']}/"
     full = SITE + url
-    title = f"{p['title']} | BuildExact"
+    # Optional "seo_title": search-result title, while "title" stays the short link/breadcrumb text.
+    seo = p.get("seo_title", p["title"])
+    title = f"{seo} | BuildExact"
     if len(title) > 60:
-        title = p['title']   # keep it short for search results
+        title = seo   # keep it short for search results
     other_url = f"{T[other]['blog']}{post[other]['slug']}/" if other in post else T[other]["blog"]
 
     # Language switch points to the translation (or the other blog overview).

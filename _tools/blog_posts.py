@@ -456,8 +456,9 @@ POSTS = [
         "nl": {
             "slug": "digitale-werkbon-met-handtekening-klant",
             "title": "Digitale werkbon met handtekening",
+            "seo_title": "Werkbon bouw: digitale werkbon maken en laten tekenen",
             "h1": "Digitale werkbon met handtekening van de klant: elke klus afgetekend op locatie",
-            "desc": "Waarom een getekende werkbon discussies over meerwerk en uren voorkomt, wat erop moet en hoe je hem in twee minuten op je telefoon maakt.",
+            "desc": "Een werkbon voor de bouw maak je zo op je telefoon: wat erop moet, hoe de klant tekent en waarom dat discussies over meerwerk en uren voorkomt.",
             "badge": "📋 Werkbonnen",
             "card_badge": "Werkbon",
             "card_text": "Wat er op een werkbon hoort en hoe de klant hem op je telefoon tekent.",
@@ -548,8 +549,9 @@ POSTS = [
         "nl": {
             "slug": "urenregistratie-zzp-bouw-uren-factureren",
             "title": "Urenregistratie voor zzp'ers in de bouw",
+            "seo_title": "Urenregistratie bouw: tijdsregistratie per klus voor zzp'ers",
             "h1": "Urenregistratie voor zzp'ers in de bouw: uren per klus bijhouden en factureren",
-            "desc": "Vakmensen laten geld liggen door uren achteraf te schatten. Zo houd je uren per klus bij met een timer, rond je eerlijk af en zet je ze op de factuur.",
+            "desc": "Tijdsregistratie in de bouw zonder gedoe: houd uren per klus bij met een timer, rond eerlijk af en zet ze direct op de factuur.",
             "badge": "⏱️ Uren",
             "card_badge": "Uren",
             "card_text": "Timer per klus, eerlijk afronden en open uren direct op de factuur.",
