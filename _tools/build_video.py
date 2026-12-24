@@ -8,7 +8,7 @@ in privacy-enhanced mode after a click, like the video on the home page.
 
 To switch to another upload: change VIDEO (id, upload date, duration per
 language) and CHAPTERS, save new thumbnails as
-assets/video/trailer-<lang>-1280.webp and -640.webp, and run this again.
+assets/video/promo-<lang>-1280.webp and -640.webp, and run this again.
 """
 import html
 import json
@@ -19,73 +19,67 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://buildexact.app"
 PLAY = "https://play.google.com/store/apps/details?id=com.metenweten.bouw"
 
-# One upload per language: the trailer of December 2026 (EN and NL voice-over).
+# One upload per language: the promo film of 24 December 2026 (EN and NL voice-over).
 VIDEO = {
-    "en": dict(id="6YdBymWZhRA", upload="2026-12-21T02:41:48+01:00", seconds=122),
-    "nl": dict(id="cF23Sy6W2uQ", upload="2026-12-21T02:37:31+01:00", seconds=123),
+    "en": dict(id="Hvzoq6VPOTU", upload="2026-12-24T12:10:12+01:00", seconds=66),
+    "nl": dict(id="E_kZip2FVYY", upload="2026-12-24T12:16:30+01:00", seconds=66),
 }
 
 # Per language: start second, title, what you see
 CHAPTERS = {
     "en": [
-        (0, "Measure. Calculate. Quote.", "The whole job on your phone, from the first measurement to the quote."),
-        (5, "25 calculators", "Tiles, fences, concrete, paint, stairs and more, each with a clear material list."),
-        (17, "Fence", "Enter the length and the posts, panels and gates are worked out for you."),
-        (26, "On-site tools", "A spirit level and a ruler, right in the app."),
-        (41, "Projects", "Every job in its own project, with the calculations collected in a material list."),
-        (51, "Quotes", "Turn the materials into a quote with your logo and send it as a PDF."),
-        (68, "Work order", "A work order as PDF with your logo, signed by the client on site."),
-        (82, "Invoices", "Invoices with payment reminders, so overdue payments stand out."),
-        (90, "My day", "What is on today and what needs attention, at a glance."),
-        (100, "Clients", "All your clients and their jobs in one place."),
-        (111, "Dark mode", "Every screen also works in dark mode."),
+        (0, "How much do you need?", "One job from start to finish: a fence of 14.50 metres."),
+        (8, "Size in", "Enter the length and the posts, panels and gate are worked out for you."),
+        (19, "Material list", "Every part of the fence becomes a line on your list."),
+        (22, "25 calculators", "Concrete, stain, stairs and more, plus a spirit level. Works without internet."),
+        (32, "Quote", "The materials become a quote as PDF, line by line, with your own logo."),
+        (40, "Client signs", "Your client signs the quote on your phone."),
+        (49, "Invoice", "The quote becomes an invoice, and you see when it is paid."),
+        (54, "Job done", "The fence is up. On to the next job."),
     ],
     "nl": [
-        (0, "Meten. Rekenen. Offerte.", "De hele klus op je telefoon, van de eerste meting tot de offerte."),
-        (5, "25 calculators", "Tegels, schutting, beton, verf, trap en meer, elk met een duidelijke materiaallijst."),
-        (18, "Schutting", "Vul de lengte in en de palen, schermen en poorten worden voor je uitgerekend."),
-        (27, "Gereedschap", "Een waterpas en een liniaal, gewoon in de app."),
-        (42, "Projecten", "Elke klus in een eigen project, met de berekeningen verzameld in een materiaallijst."),
-        (52, "Offertes", "Maak van het materiaal een offerte met jouw logo en verstuur hem als PDF."),
-        (67, "Werkbon", "Een werkbon als PDF met jouw logo, op locatie getekend door de klant."),
-        (82, "Facturen", "Facturen met betalingsherinnering, zodat openstaande betalingen opvallen."),
-        (89, "Mijn dag", "Wat er vandaag op de planning staat en wat aandacht nodig heeft, in één oogopslag."),
-        (99, "Klanten", "Al je klanten en hun klussen op één plek."),
-        (111, "Donkere modus", "Elk scherm werkt ook in de donkere modus."),
+        (0, "Hoeveel heb je nodig?", "Eén klus van begin tot eind: een schutting van 14,50 meter."),
+        (8, "Maat erin", "Vul de lengte in en de palen, schermen en poort worden voor je uitgerekend."),
+        (19, "Materiaallijst", "Elk deel van de schutting wordt een regel op je lijst."),
+        (22, "25 rekenhulpen", "Beton, beits, trap en meer, plus een waterpas. Werkt ook zonder internet."),
+        (32, "Offerte", "Het materiaal wordt een offerte als PDF, regel voor regel, met je eigen logo."),
+        (40, "Klant tekent", "Je klant tekent de offerte op je telefoon."),
+        (49, "Factuur", "De offerte wordt een factuur en je ziet wanneer die betaald is."),
+        (54, "Klus klaar", "De schutting staat. Op naar de volgende klus."),
     ],
 }
 
 T = {
     "en": dict(
         path="/video/", other="/nl/video/", base="/", locale="en_US", crumb="Breadcrumb",
-        title="BuildExact Trailer: Measure, Calculate, Quote",
-        name="BuildExact – The Construction App for Contractors | Measure, Calculate, Quote (Trailer)",
-        desc="Watch the BuildExact trailer: 25 construction calculators, a spirit level, projects, quotes and work orders with your logo, invoices with reminders and My Day.",
-        h1="BuildExact in two minutes",
-        lede="Measure, calculate, quote: BuildExact puts the whole job on your phone. 25 construction calculators, a spirit level and ruler, projects with a material list, quotes and work orders as PDF with your logo, client signatures on site, invoices with payment reminders and a My Day overview. No account needed, works offline.",
-        play="Play video: the BuildExact trailer", badge="2:02 · Watch on YouTube",
+        title="BuildExact Video: From Tape Measure to Invoice",
+        name="BuildExact: From Tape Measure to Invoice | Construction Calculator & Quote App",
+        desc="Watch one job from start to finish in BuildExact: enter the size of a fence, get the material list, send the quote, let the client sign and send the invoice.",
+        h1="BuildExact in one minute",
+        lede="How much do you need, and what will it cost? Follow one job from start to finish: a 14.50 metre fence. Enter the size and get the material list. Then the quote with your logo, the client's signature and the invoice. No account needed, works offline.",
+        play="Play video: BuildExact, from tape measure to invoice", badge="1:06 · Watch on YouTube",
         note="The video loads from YouTube (privacy-enhanced mode) once you press play.",
         chapters="Chapters", time="Time", part="Part", seen="What you see",
         about="About BuildExact",
         about_p=["BuildExact is a construction app for tradespeople and DIYers. You calculate materials, keep every job in a project and send quotes and invoices as PDF, straight from your phone.",
                  "The calculators also work in your browser. Try one of the <a href=\"/calculators/\">construction calculators</a>, or read how the workflow goes in <a href=\"/blog/from-measurement-to-invoice-5-minutes/\">From Measurement to Invoice in 5 Minutes</a>."],
         cta="Install BuildExact free", badge_alt="Get it on Google Play", badge_img="/assets/icons/google-play-badge-en.svg",
-        thumb_alt="BuildExact trailer: measure, calculate, quote"),
+        thumb_alt="BuildExact video: from tape measure to invoice"),
     "nl": dict(
         path="/nl/video/", other="/video/", base="/nl/", locale="nl_NL", crumb="Kruimelpad",
-        title="BuildExact trailer: meten, rekenen, offerte",
-        name="BuildExact – De bouwapp voor vakmensen | Meten, rekenen, offerte (trailer)",
-        desc="Bekijk de BuildExact-trailer: 25 bouwcalculators, een waterpas, projecten, offertes en werkbonnen met je logo, facturen met herinnering en Mijn dag.",
-        h1="BuildExact in twee minuten",
-        lede="Meten, rekenen, offerte: met BuildExact heb je de hele klus op je telefoon. 25 bouwcalculators, een waterpas en liniaal, projecten met materiaallijst, offertes en werkbonnen als PDF met jouw logo, handtekening van de klant op locatie, facturen met betalingsherinnering en een Mijn dag-overzicht. Geen account nodig, werkt offline.",
-        play="Video afspelen: de BuildExact-trailer", badge="2:03 · Bekijk op YouTube",
+        title="BuildExact video: van meetlint tot factuur",
+        name="BuildExact: van meetlint tot factuur | Bouwcalculator en offerte-app",
+        desc="Bekijk één klus van begin tot eind in BuildExact: vul de maat van een schutting in, krijg de materiaallijst, stuur de offerte, laat de klant tekenen en stuur de factuur.",
+        h1="BuildExact in één minuut",
+        lede="Hoeveel heb je nodig, en wat gaat het kosten? Volg één klus van begin tot eind: een schutting van 14,50 meter. Maat erin, materiaallijst eruit. Daarna de offerte met je logo, de handtekening van de klant en de factuur. Geen account nodig, werkt offline.",
+        play="Video afspelen: BuildExact, van meetlint tot factuur", badge="1:06 · Bekijk op YouTube",
         note="De video laadt van YouTube (privacyvriendelijke modus) zodra je op afspelen drukt.",
         chapters="Hoofdstukken", time="Tijd", part="Onderdeel", seen="Wat je ziet",
         about="Over BuildExact",
         about_p=["BuildExact is een bouw-app voor vakmensen en doe-het-zelvers. Je rekent materiaal uit, houdt elke klus bij in een project en verstuurt offertes en facturen als PDF, direct vanaf je telefoon.",
                  "De calculators werken ook in je browser. Probeer een van de <a href=\"/nl/calculators/\">bouwcalculators</a>, of lees hoe de werkwijze gaat in <a href=\"/nl/blog/van-meting-tot-factuur-in-5-minuten/\">Van meting tot factuur in 5 minuten</a>."],
         cta="Installeer BuildExact gratis", badge_alt="Ontdek het op Google Play", badge_img="/assets/icons/google-play-badge-nl.svg",
-        thumb_alt="BuildExact-trailer: meten, rekenen, offerte"),
+        thumb_alt="BuildExact-video: van meetlint tot factuur"),
 }
 
 PLAY_JS = """<script>
@@ -169,7 +163,7 @@ def build(lang):
         clips.append({"@type": "Clip", "name": title, "startOffset": start, "endOffset": end, "url": watch(lang, start)})
     video_ld = {
         "@context": "https://schema.org", "@type": "VideoObject", "name": t["name"], "description": t["desc"],
-        "thumbnailUrl": [f"{SITE}/assets/video/trailer-{lang}-1280.webp", f"https://i.ytimg.com/vi/{V['id']}/maxresdefault.jpg"],
+        "thumbnailUrl": [f"{SITE}/assets/video/promo-{lang}-1280.webp", f"https://i.ytimg.com/vi/{V['id']}/maxresdefault.jpg"],
         "uploadDate": V["upload"], "duration": f"PT{secs // 60}M{secs % 60}S",
         "embedUrl": f"https://www.youtube-nocookie.com/embed/{V['id']}", "contentUrl": watch(lang),
         "inLanguage": lang, "publisher": {"@type": "Organization", "name": "Grounded Studio", "url": "https://grounded-studio.app/"},
@@ -196,7 +190,7 @@ def build(lang):
 <meta property="og:url" content="{full}">
 <meta property="og:title" content="{esc(t['title'])}">
 <meta property="og:description" content="{esc(t['desc'])}">
-<meta property="og:image" content="{SITE}/assets/video/trailer-{lang}-1280.webp">
+<meta property="og:image" content="{SITE}/assets/video/promo-{lang}-1280.webp">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="720">
 <meta property="og:locale" content="{t['locale']}">
@@ -224,7 +218,7 @@ def build(lang):
     </div>
     <div class="yt-video">
       <a href="{watch(lang)}" data-yt="{V['id']}" aria-label="{esc(t['play'])}">
-        <img src="/assets/video/trailer-{lang}-1280.webp" srcset="/assets/video/trailer-{lang}-640.webp 640w, /assets/video/trailer-{lang}-1280.webp 1280w" sizes="(max-width: 920px) 100vw, 880px" width="1280" height="720" alt="{esc(t['thumb_alt'])}" decoding="async">
+        <img src="/assets/video/promo-{lang}-1280.webp" srcset="/assets/video/promo-{lang}-640.webp 640w, /assets/video/promo-{lang}-1280.webp 1280w" sizes="(max-width: 920px) 100vw, 880px" width="1280" height="720" alt="{esc(t['thumb_alt'])}" decoding="async">
         <span class="yt-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span>
         <span class="yt-badge">{esc(t['badge'])}</span>
       </a>
