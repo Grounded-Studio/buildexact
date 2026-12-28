@@ -1,0 +1,18 @@
+/* Laser, tiles, tape measure and spirit level on the home page (see tools.js). */
+.bt-cv { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.hx.bt-on { cursor: crosshair; }
+.hx.bt-on h1, .hx.bt-on p, .hx.bt-on li, .hx.bt-on .badge { cursor: auto; }
+.hx.bt-draw { -webkit-user-select: none; user-select: none; }
+.hx.bt-on .hx-f3 { display: flex; right: -10%; bottom: 5%; left: auto; opacity: 0; scale: .7; transition: opacity .35s, scale .5s cubic-bezier(.2, 1.8, .4, 1); }
+.hx.bt-on .hx-f3.on { opacity: 1; scale: 1; }
+@media (max-width: 1240px) { .hx.bt-on .hx-f3 { right: 0; } }
+@media (max-width: 900px) { .hx.bt-on .hx-f3 { display: none; } }
+.bt-tape { position: absolute; left: 0; top: 0; z-index: 4; pointer-events: none; overflow: hidden; contain: strict; border-radius: 0 0 2px 2px; box-shadow: 0 4px 14px -4px rgba(15, 23, 42, .3); background: linear-gradient(90deg, #E9AE12, #FFD84A 22%, #FFE372 50%, #FFD84A 78%, #E9AE12); }
+.bt-tape i { position: absolute; inset: 0; background-repeat: repeat-y; }
+.bt-tape b { position: absolute; left: 0; width: 100%; text-align: center; font: 800 11px/1 var(--font); color: #1E293B; letter-spacing: -.02em; }
+.bt-tape b.m { color: #DC2626; font-size: 12px; }
+.bt-hook { position: absolute; z-index: 5; pointer-events: none; height: 7px; border-radius: 2px; background: linear-gradient(#F1F5F9, #94A3B8); box-shadow: 0 1px 3px rgba(15, 23, 42, .35); }
+.bt-case { position: absolute; left: 0; top: 0; z-index: 6; pointer-events: none; will-change: transform; filter: drop-shadow(0 10px 14px rgba(15, 42, 102, .35)); }
+.bt-case svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.bt-level { position: relative; width: min(330px, 88%); margin: 0 auto 26px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.bt-level svg { display: block; width: 100%; height: auto; overflow: visible; }
