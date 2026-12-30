@@ -323,6 +323,19 @@ p  { margin: 0 0 1em; color: var(--ink-2); }
 .result-hero .value { font-size: 2.4rem; font-weight: 800; margin-top: 4px; letter-spacing: -0.02em; }
 .result-hero .unit { font-size: 1rem; opacity: .85; margin-left: 6px; }
 
+/* The job in 3D, under the result */
+.job3d { border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin-bottom: 16px; }
+.job3d[hidden], .calc-result:not([data-no-lock="true"]):not([data-ready]) .job3d { display: none; }
+.job3d canvas { display: block; width: 100%; height: 280px; touch-action: pan-y; cursor: grab; background: linear-gradient(#a8d3f5, #eaf5fd); }
+.job3d canvas:active { cursor: grabbing; }
+.job3d canvas.night { background: linear-gradient(#0a1830, #38507a); }
+.job3d-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; }
+.job3d-bar .chips { margin: 0; }
+.job3d-hint { font-size: .82rem; color: var(--muted); }
+.job3d-btns { display: flex; gap: 6px; margin-left: auto; }
+.job3d-btns button { min-height: 36px; padding: 6px 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--ink-2); font: 600 .82rem inherit; font-family: inherit; cursor: pointer; }
+.job3d-btns button:hover { border-color: var(--blue-600); color: var(--blue-600); }
+
 .result-rows { display: grid; gap: 10px; }
 .result-row {
   display: flex; justify-content: space-between; align-items: center;

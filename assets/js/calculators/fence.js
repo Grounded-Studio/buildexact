@@ -400,6 +400,35 @@
     };
   }
 
+  // The fence piece by piece for the 3D view (mirrors fenceLayout in
+  // fence_calculator.dart). Widths in cm.
+  function fenceSpec() {
+    const i = currentInputs(), segs = i.segmentLengthsCm, post = { k: 'post', w: i.postWidthCm };
+    if (segs.reduce((a, b) => a + b, 0) <= 0) return null;
+    const lines = segs.map((len, s) => {
+      const isLast = s === segs.length - 1, segGates = isLast ? i.gates : [];
+      const twoEnd = i.twoEndPasvakkenPerSegment[s] === true && segGates.length === 0;
+      const start = s === 0 && i.startWithPost, end = isLast && i.endWithPost;
+      const r = twoEnd ? computeTwoEndPasvakken(len, i.postWidthCm, i.panelWidthCm)
+        : computeStraight(len, i.postWidthCm, i.panelWidthCm, start, end, i.allowLongPanels, i.longPanelMaxCm, segGates);
+      const out = s > 0 ? [post] : [], pas = r.pasvakWidthsCm.map(w => ({ k: 'pasvak', w }));
+      const panels = Array(r.standardPanelCount).fill({ k: 'panel', w: i.panelWidthCm });
+      if (twoEnd && pas.length < 2) return out.concat({ k: 'gap', w: len });
+      const parts = twoEnd ? [pas[0], ...panels, pas[1]]
+        : [...panels, ...Array(r.longPanelCount).fill({ k: 'panel', w: r.longPanelWidthCm }), ...pas,
+          ...segGates.map(g => ({ k: 'gate', w: g.widthCm + 2 * g.beamCm, dbl: g.isDouble, beam: g.beamCm }))];
+      if (start || twoEnd) out.push(post);
+      parts.forEach((q, n) => { if (n) out.push(post); out.push(q); });
+      if ((end || twoEnd) && parts.length) out.push(post);
+      if (!twoEnd && r.unfilledGapCm > 0) out.push({ k: 'gap', w: r.unfilledGapCm });
+      return out;
+    });
+    const long = segs.reduce((a, b) => a + b, 0) > 15000;       // as in the app: no picture above 150 m
+    const num = (v) => String(Math.round(v * 100) / 100).replace('.', isNl ? ',' : '.');
+    return long ? null : { kind: 'fence', post: i.postWidthCm, lines, labels: segs.map(cm => num(BE.fromMetric('m', cm / 100)) + ' ' + BE.u('m')) };
+  }
+  BE.fenceSpec = fenceSpec;
+
   function recalc() {
     const result = calculateFence(currentInputs());
     renderResult(result);
