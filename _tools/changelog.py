@@ -7,6 +7,19 @@ Each item is (title, text); keep the text to one or two sentences.
 """
 
 RELEASES = [
+    dict(version="2.5.0", date_en="December 2026", date_nl="december 2026",
+         en=dict(title="See your job being built", items=[
+             ("Your job in 3D", "Fence, tiles, concrete, stairs, roof and more build themselves in 3D under the result, with your own sizes. Swipe to turn it."),
+             ("Share a film or photo", "With PRO you share your job as a short film or a photo, with your own logo and name on it."),
+             ("Your job in the quote", "Save a calculation to a project and the picture goes on the quote PDF."),
+             ("New start screen", "Pick what you want to build and start right away."),
+         ]),
+         nl=dict(title="Zie je klus gebouwd worden", items=[
+             ("Je klus in 3D", "Schutting, tegels, beton, trap, dak en meer bouwen zichzelf op in 3D onder de uitkomst, met je eigen maten. Veeg om te draaien."),
+             ("Filmpje of foto delen", "Met PRO deel je je klus als kort filmpje of als foto, met je eigen logo en naam erop."),
+             ("Je klus in de offerte", "Bewaar een berekening in een project en het plaatje komt op de offerte-PDF."),
+             ("Nieuw startscherm", "Kies wat je wilt bouwen en begin meteen."),
+         ])),
     dict(version="2.4.1", date_en="December 2026", date_nl="december 2026",
          en=dict(title="Faster to your first result", items=[
              ("Start with an example", "The first time you open a calculator it is already filled in with an example job, so you see the result straight away. Tap a field to enter your own sizes."),
