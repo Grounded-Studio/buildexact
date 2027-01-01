@@ -1,9 +1,10 @@
 /* Home page: a laser measures the wall behind the phone and it gets tiled (the same 25 m2 as on the screen), you can draw
-   your own surface, a tape measure follows while you scroll and a spirit level closes the page. No libraries. */
+   your own surface, a tape measure follows while you scroll and a spirit level closes the page. No libraries.
+   Up to 960 px wide only the spirit level is used; there hero3d.js shows a job in 3D instead. */
 (function () {
   'use strict';
   var hero = document.querySelector('.hx'), vis = document.querySelector('.hx-visual'), phone = vis && vis.querySelector('.phone'), band = document.querySelector('.cta-band'); if (!hero || !phone) return;
-  var still = matchMedia('(prefers-reduced-motion:reduce)').matches, NL = document.documentElement.lang.slice(0, 2) === 'nl', DPR = Math.min(window.devicePixelRatio || 1, 2), TAU = Math.PI * 2, now = 0, start = 0;
+  var still = matchMedia('(prefers-reduced-motion:reduce)').matches, NL = document.documentElement.lang.slice(0, 2) === 'nl', DPR = Math.min(window.devicePixelRatio || 1, 2), TAU = Math.PI * 2, narrow = matchMedia('(max-width:960px)'), now = 0, start = 0;
   function cl(v, a, b) { return v < a ? a : v > b ? b : v; }
   function num(v, d) { var s = v.toFixed(d); return NL ? s.replace('.', ',') : s; }
   function back(t) { t = cl(t, 0, 1) - 1; return 1 + 2.500 * t * t * t + 1.500 * t * t; }
@@ -54,6 +55,7 @@
     g.rotate(dev.a); if (c < 0) g.scale(1, -1); var k = g.createLinearGradient(0, -15, 0, 15); k.addColorStop(0, '#3B82F6'); k.addColorStop(1, '#1D4ED8'); g.fillStyle = '#0F172A'; g.beginPath(); rr(-31, -15, 62, 30, 9); g.fill(); g.fillStyle = k; g.beginPath(); rr(-27, -11.500, 48, 23, 6); g.fill(); g.fillStyle = '#D9F99D'; g.beginPath(); rr(-20, -7, 25, 14, 3); g.fill(); g.fillStyle = '#365314'; g.fillRect(-16, -2.500, 12, 2); g.fillRect(-16, 1.500, 17, 2); g.fillStyle = '#F59E0B'; g.beginPath(); g.arc(13, 0, 4, 0, TAU); g.fill(); g.fillStyle = '#EF4444'; g.beginPath(); g.arc(30, 0, 3, 0, TAU); g.fill(); g.restore();
   }
   function paint() {
+    if (narrow.matches) return;
     var t = still ? 99 : now - start, mx = m.x - hb.left, my = m.y - hb.top, live = !still && m.over && now - m.t < 5, w = wall; g.setTransform(DPR, 0, 0, DPR, 0, 0); g.clearRect(0, 0, hb.width, hb.height); waves = waves.filter(function (v) { return t - v.t < 1.400; });
     w.paint(t, mx, my, live && !mine); var h = ease((t - .35) / .5), b = ease((t - .8) / .5); dim(w.x + w.w + 13, w.y + w.h, w.x + w.w + 13, w.y, h); dim(w.x, w.y - 13, w.x + w.w, w.y - 13, b);
     if (h > .9) pill(w.x + w.w + 13, w.y + w.h * .47, num(5, 2) + ' m', true); if (b > .9 && phone.getBoundingClientRect().left - hb.left - w.x > 58) pill(w.x + Math.max(33, w.w * .1), w.y - 13, num(5, 2) + ' m');
@@ -81,7 +83,7 @@
   // ------------------------------------------------------------------ the tape measure next to the page
   var tape = null, CM = 6;
   function tapeMake() {
-    var from = document.querySelector('.strip') || hero, c = document.querySelector('.hx .container').getBoundingClientRect(), gut = c.left + 24; if (!band) return; if (tape) { tape.el.remove(); tape.hook.remove(); tape.box.remove(); }
+    var from = document.querySelector('.strip') || hero, c = document.querySelector('.hx .container').getBoundingClientRect(), gut = c.left + 24; if (!band) return; if (tape) { tape.el.remove(); tape.hook.remove(); tape.box.remove(); } if (narrow.matches) { tape = null; return; }
     var big = gut >= 58, w = big ? 30 : 9, B = big ? 54 : 21, x = big ? Math.min(gut / 2, 90) : 12, y0 = Math.round(from.getBoundingClientRect().bottom + scrollY) + 10, b = band.getBoundingClientRect(), y1 = b.top + scrollY + b.height / 2, el = document.createElement('div'), hook = document.createElement('div'), box = document.createElement('div'), len = y1 - y0, i, h = '';
     var tick = '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="60"><g stroke="#1E293B" stroke-width="1.200">'; for (i = 0; i < 10; i++) { var L = i === 0 ? (big ? 8 : 9) : i === 5 ? (big ? 8 : 5) : (big ? 5 : 3); tick += '<path d="M0 ' + (i * CM + .6) + 'h' + L + (big ? 'M' + w + ' ' + (i * CM + .6) + 'h-' + L : '') + '"/>'; } tick += '</g></svg>';
     if (big) for (i = 1; i * 10 * CM < len; i++) h += '<b' + (i % 10 ? '' : ' class="m"') + ' style="top:' + (i * 10 * CM - 5) + 'px">' + (i % 10 ? i * 10 : i / 10 + 'm') + '</b>';
@@ -117,7 +119,7 @@
   function wake() { if (!going && !still) { going = true; last = performance.now(); requestAnimationFrame(tick); } }
   function tick(t) {
     var dt = cl((t - last) / 1000, .001, .032), more = false; last = t; now = t / 1000; if (document.hidden) { going = false; return; } if (!start) start = now;
-    if (seen) { hb = hero.getBoundingClientRect(); paint(); more = true; } if (tapeStep(dt)) more = true; if (lev && lev.seen && levelStep(dt)) more = true; if (more) requestAnimationFrame(tick); else going = false;
+    if (seen) { hb = hero.getBoundingClientRect(); if (!narrow.matches) { paint(); more = true; } } if (tapeStep(dt)) more = true; if (lev && lev.seen && levelStep(dt)) more = true; if (more) requestAnimationFrame(tick); else going = false;
   }
   place(); if (band) { levelMake(); levelShow(); }
   if (still) { paint(); addEventListener('resize', function () { place(); paint(); }); addEventListener('load', function () { place(); paint(); }); return; }

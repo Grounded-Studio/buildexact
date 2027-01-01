@@ -154,6 +154,23 @@ def img(lang, name, alt, eager=False, cls=""):
             f'sizes="(max-width: 600px) 240px, 320px" width="600" height="1339" {load} decoding="async" alt="{alt}">')
 
 
+# Phones: the job that builds itself in 3D (assets/js/hero3d.js, tools.css). Added to the pages by hand, kept here for a rebuild.
+HERO3D = {
+    "en": """      <div class="hx-3d">
+        <div class="j3-view"><picture><source media="(min-width: 961px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="/assets/hero/3d/terrace.webp?v=1" width="684" height="452" fetchpriority="high" decoding="async" alt="A 25 m² patio with a picnic table, built in 3D by BuildExact"></picture></div>
+        <div class="j3-out"><span class="j3-what">25 m² patio</span><strong class="j3-n"><b>1313</b> <span>pavers</span></strong></div>
+        <div class="j3-tabs" role="group" aria-label="Pick a job"><button type="button" class="on" aria-pressed="true">Patio</button><button type="button" class="" aria-pressed="false">Fence</button><button type="button" class="" aria-pressed="false">Roof</button></div>
+      </div>
+""",
+    "nl": """      <div class="hx-3d">
+        <div class="j3-view"><picture><source media="(min-width: 961px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="/assets/hero/3d/terrace.webp?v=1" width="684" height="452" fetchpriority="high" decoding="async" alt="Een terras van 25 m² met een picknicktafel, in 3D gebouwd door BuildExact"></picture></div>
+        <div class="j3-out"><span class="j3-what">Terras van 25 m²</span><strong class="j3-n"><b>1313</b> <span>stenen</span></strong></div>
+        <div class="j3-tabs" role="group" aria-label="Kies een klus"><button type="button" class="on" aria-pressed="true">Terras</button><button type="button" class="" aria-pressed="false">Schutting</button><button type="button" class="" aria-pressed="false">Dak</button></div>
+      </div>
+""",
+}
+
+
 def phone(inner):
     return f'<div class="phone"><div class="phone-screen">{inner}</div></div>'
 
@@ -166,6 +183,7 @@ def build(t, calc_items, video):
     <div>
       <span class="badge">{t["badge"]}</span>
       <h1>{t["h1"]}</h1>
+{HERO3D[t["img"]].rstrip()}
       <p class="lede">{t["lede"]}</p>
       <div class="hx-actions">
         <a href="{PLAY}" class="btn btn-primary btn-lg hx-play">{PLAY_ICON}{t["cta"]}</a>
