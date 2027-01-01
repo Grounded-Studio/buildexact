@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PLAY = "https://play.google.com/store/apps/details?id=com.metenweten.bouw"
-V = "20261211"
+V = "20270101"
 
 
 def svg(body):
@@ -38,17 +38,17 @@ T = {
         cta="Get it on Google Play",
         cta2="See how it works",
         trust=["Works offline", "No account needed", "No subscription"],
-        alt_hero="Tile calculator in BuildExact: area and tile size filled in, 75 tiles needed",
+        alt_hero="Paving calculator in BuildExact: 1313 stones for 25 m², with the patio shown in 3D",
         f1=("Client signed", "Quote approved on site"),
         f2=("PDF quote", "With your logo, via WhatsApp"),
-        f3=("75 tiles · 16 boxes", "Incl. waste and adhesive"),
+        f3=("1313 stones · 25 m²", "Incl. waste and sand"),
         strip=[("25", "trade calculators"), ("€4.99", "PRO, one-time"), ("0", "accounts or cloud needed"), ("EN · NL", "metric and imperial")],
         how_eye="How it works",
         how_h2="From measurement to paid invoice in four steps.",
         how_lede="No spreadsheets, no paperwork at night. Everything happens on the phone you already carry.",
         steps=[
-            ("result", "Calculate the job", "Type in your measurements and see straight away what you need: tiles, boxes, adhesive, posts, bags of concrete. Add your prices once and every result shows the cost.", "Result of the tile calculator: 75 tiles, 16 boxes and 7 bags of adhesive"),
-            ("quote", "Turn it into a quote", "One tap puts the result on a quote. Add labour, choose one of 5 designs and your logo, currency and VAT are filled in.", "Quote with line items for bathroom tiles, ceiling paint and sealant"),
+            ("result", "Calculate the job", "Type in your measurements and see your job being built in 3D, with what you need: tiles, boxes, adhesive, posts, bags of concrete. Add your prices once and every result shows the cost.", "Result of the fence calculator: 9 posts and 7 panels, with the fence shown in 3D"),
+            ("quote", "Turn it into a quote", "One tap puts the result on a quote. Add labour, choose one of 5 designs and your logo, currency and VAT are filled in.", "Quote with line items for excavation, patio paving and a fence with gate"),
             ("signed", "Let your client sign", "Your client signs the quote or work order on your screen. No printer, no arguments later about what was agreed.", "Work order with the client's signature on the phone"),
             ("invoice", "Send the invoice", "Turn the job into an invoice with a payment QR code and send it as a PDF. BuildExact reminds you when it is overdue.", "Invoice PDF with line items, VAT and a payment QR code"),
         ],
@@ -95,17 +95,17 @@ T = {
         cta="Download op Google Play",
         cta2="Zo werkt het",
         trust=["Werkt offline", "Geen account nodig", "Geen abonnement"],
-        alt_hero="Tegelcalculator in BuildExact: oppervlak en tegelmaat ingevuld, 75 tegels nodig",
+        alt_hero="Bestratingcalculator in BuildExact: 1313 stenen voor 25 m², met het terras in 3D",
         f1=("Klant heeft getekend", "Offerte akkoord op locatie"),
         f2=("PDF-offerte", "Met je logo, via WhatsApp"),
-        f3=("75 tegels · 16 dozen", "Incl. snijverlies en lijm"),
+        f3=("1313 stenen · 25 m²", "Incl. snijverlies en zand"),
         strip=[("25", "vakcalculators"), ("€4,99", "PRO, eenmalig"), ("0", "accounts of cloud nodig"), ("NL · EN", "metrisch en imperial")],
         how_eye="Zo werkt het",
         how_h2="Van meting tot betaalde factuur in vier stappen.",
         how_lede="Geen spreadsheets, geen papierwerk 's avonds. Alles gebeurt op de telefoon die je al bij je hebt.",
         steps=[
-            ("result", "Reken de klus uit", "Vul je maten in en zie meteen wat je nodig hebt: tegels, dozen, lijm, palen, zakken beton. Zet je prijzen er één keer in en elke uitkomst toont wat het kost.", "Uitkomst van de tegelcalculator: 75 tegels, 16 dozen en 7 zakken lijm"),
-            ("quote", "Maak er een offerte van", "Met één tik zet je de uitkomst op een offerte. Voeg arbeid toe, kies een van de 5 ontwerpen en je logo, valuta en btw staan er al op.", "Offerte met regels voor badkamertegels, plafondverf en kit"),
+            ("result", "Reken de klus uit", "Vul je maten in en zie je klus in 3D gebouwd worden, met wat je nodig hebt: tegels, dozen, lijm, palen, zakken beton. Zet je prijzen er één keer in en elke uitkomst toont wat het kost.", "Uitkomst van de schuttingcalculator: 9 palen en 7 schermen, met de schutting in 3D"),
+            ("quote", "Maak er een offerte van", "Met één tik zet je de uitkomst op een offerte. Voeg arbeid toe, kies een van de 5 ontwerpen en je logo, valuta en btw staan er al op.", "Offerte met regels voor grondwerk, bestrating en een schutting met poort"),
             ("signed", "Laat je klant tekenen", "Je klant tekent de offerte of werkbon op je scherm. Geen printer nodig en achteraf geen discussie over wat er is afgesproken.", "Werkbon met de handtekening van de klant op de telefoon"),
             ("invoice", "Stuur de factuur", "Zet de klus om in een factuur met betaal-QR-code en stuur hem als PDF. BuildExact herinnert je als hij te laat is.", "Factuur-PDF met regels, btw en een betaal-QR-code"),
         ],

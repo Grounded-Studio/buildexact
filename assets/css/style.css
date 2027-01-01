@@ -1157,8 +1157,8 @@ body { overflow-x: clip; }
 .hx-float span.sub { color: var(--muted); font-size: .8rem; }
 .hx-float .fi { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; flex: 0 0 36px; }
 .hx-float .fi svg { width: 20px; height: 20px; }
-.hx-f1 { left: -6%; top: 50%; } .hx-f1 .fi { background: #DCFCE7; color: var(--ok); }
-.hx-f2 { right: -12%; top: 14%; } .hx-f2 .fi { background: var(--blue-50); color: var(--blue-600); }
+.hx-f1 { left: -12%; top: 72%; } .hx-f1 .fi { background: #DCFCE7; color: var(--ok); }
+.hx-f2 { right: -20%; top: 5%; } .hx-f2 .fi { background: var(--blue-50); color: var(--blue-600); }
 .hx-f3 { display: none; } .hx-f3 .fi { background: #FEF3C7; color: #B45309; }
 @media (prefers-reduced-motion: no-preference) {
   .hx-float { animation: hxFloat 6s ease-in-out infinite; }
@@ -1228,7 +1228,7 @@ html:not(.js) .how-step { opacity: 1; }
   .hx { padding: 44px 0 56px; }
   .hx-grid { grid-template-columns: 1fr; gap: 48px; }
   .hx-visual { padding: 0 12%; }
-  .hx-f1 { left: -2%; } .hx-f2 { right: -2%; }
+  .hx-f1 { left: -2%; top: 80%; } .hx-f2 { right: -4%; top: 4%; }
   .strip-in { grid-template-columns: repeat(2, 1fr); }
   .strip-item:nth-child(3) { border-left: 0; }
   .strip-item:nth-child(n+3) { border-top: 1px solid var(--border); }

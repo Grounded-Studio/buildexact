@@ -1,4 +1,4 @@
-/* Home page: a laser measures the wall behind the phone and it gets tiled (the same 24.5 m2 as on the screen), you can draw
+/* Home page: a laser measures the wall behind the phone and it gets tiled (the same 25 m2 as on the screen), you can draw
    your own surface, a tape measure follows while you scroll and a spirit level closes the page. No libraries. */
 (function () {
   'use strict';
@@ -43,8 +43,8 @@
   function lay(w, from, span) { var s = U * .6, far = w.w / s + w.h / s; w.each(function (i, j) { if (w.born[i + '_' + j] === undefined) w.born[i + '_' + j] = from + (i + j + shade(j, i) * 1.500) / far * span; }); }
   function place() {
     hb = hero.getBoundingClientRect(); var w = Math.round(hb.width * DPR), h = Math.round(hb.height * DPR); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
-    var p = phone.getBoundingClientRect(), room = Math.min(vis.parentNode.getBoundingClientRect().right + 18, hb.left + hb.width - 4) - (p.left + p.width / 2), small = innerWidth < 900; U = cl(Math.min(room * 2 - 44, small ? hb.width - 60 : 490), 250, 490) / 4.900;
-    var cx = p.left + p.width / 2 - hb.left, cy = p.top + p.height / 2 - hb.top, old = wall; wall = new Wall(cx - 2.450 * U, cy - 2.500 * U - 6, 4.900 * U, 5 * U); if (old) wall.born = old.born; else lay(wall, still ? -9 : 1.300, 1.900);
+    var p = phone.getBoundingClientRect(), room = Math.min(vis.parentNode.getBoundingClientRect().right + 18, hb.left + hb.width - 4) - (p.left + p.width / 2), small = innerWidth < 900; U = cl(Math.min(room * 2 - 44, small ? hb.width - 60 : 490), 250, 490) / 5;
+    var cx = p.left + p.width / 2 - hb.left, cy = p.top + p.height / 2 - hb.top, old = wall; wall = new Wall(cx - 2.500 * U, cy - 2.500 * U - 6, 5 * U, 5 * U); if (old) wall.born = old.born; else lay(wall, still ? -9 : 1.300, 1.900);
     dev.x = Math.max(cx - p.width / 2 - 46, 34); dev.y = p.bottom - hb.top - 30;
   }
   function device(tx, ty, on, dot) {
@@ -56,7 +56,7 @@
   function paint() {
     var t = still ? 99 : now - start, mx = m.x - hb.left, my = m.y - hb.top, live = !still && m.over && now - m.t < 5, w = wall; g.setTransform(DPR, 0, 0, DPR, 0, 0); g.clearRect(0, 0, hb.width, hb.height); waves = waves.filter(function (v) { return t - v.t < 1.400; });
     w.paint(t, mx, my, live && !mine); var h = ease((t - .35) / .5), b = ease((t - .8) / .5); dim(w.x + w.w + 13, w.y + w.h, w.x + w.w + 13, w.y, h); dim(w.x, w.y - 13, w.x + w.w, w.y - 13, b);
-    if (h > .9) pill(w.x + w.w + 13, w.y + w.h * .47, num(5, 2) + ' m', true); if (b > .9 && phone.getBoundingClientRect().left - hb.left - w.x > 58) pill(w.x + Math.max(33, w.w * .1), w.y - 13, num(4.900, 2) + ' m');
+    if (h > .9) pill(w.x + w.w + 13, w.y + w.h * .47, num(5, 2) + ' m', true); if (b > .9 && phone.getBoundingClientRect().left - hb.left - w.x > 58) pill(w.x + Math.max(33, w.w * .1), w.y - 13, num(5, 2) + ' m');
     if (card && t > 3.300) card.classList.add('on');
     if (mine) {
       if (!mine.held && t - mine.end > 3.600) mine.wall.gone += .06; var q = mine.wall, al = 1 - q.gone; if (al <= 0) mine = null; else if (q.w > 12 && q.h > 12) { q.paint(t, mx, my, live && !mine.held); dim(q.x, q.y - 12, q.x + q.w, q.y - 12, 1, al); dim(q.x + q.w + 12, q.y + q.h, q.x + q.w + 12, q.y, 1, al); pill(q.x + q.w / 2, q.y - 12, num(q.w / U, 2) + ' m', false, false, al); pill(q.x + q.w + 12, q.y + q.h / 2, num(q.h / U, 2) + ' m', true, false, al); var m2 = q.w / U * q.h / U; pill(q.x + q.w / 2, q.y + q.h + 21, num(m2, 1) + ' m² = ' + tiles(m2) + (NL ? ' tegels' : ' tiles'), false, true, al); }
